@@ -1,33 +1,30 @@
 import Link from "next/link";
-import { services, serviceHref } from "@/lib/data";
+import { serviceHref } from "@/lib/data";
 import { Arrow } from "./Arrow";
-
-const pad = (i) => String(i + 1).padStart(2, "0");
 
 /*
   Service cards.
-  Default: full-photo cards with the text over the image, three to a row;
-  the featured service (Collaboration) takes two cards' width, so five
-  services fit in two rows.
+  Default (home): the featured service (Collaboration) is a wide navy card,
+  the other four sit below it, two to a row: photo beside the text on laptops,
+  on top on smaller screens. Room for a full paragraph.
   compact: small photo-on-top cards, used for "other services".
 */
+// Phones: swipe sideways, with the next card showing at the edge.
+const rail =
+  "rail flex snap-x snap-mandatory gap-4 overflow-x-auto max-sm:-mx-[clamp(18px,4vw,48px)] max-sm:scroll-px-[clamp(18px,4vw,48px)] max-sm:px-[clamp(18px,4vw,48px)]";
+
 export default function ServiceCards({ items, compact = false }) {
   return (
-    <div className={`grid gap-4 sm:grid-cols-2 ${compact ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+    <div className={compact ? "grid gap-4 sm:grid-cols-2" : `${rail} sm:grid sm:grid-cols-2 sm:overflow-visible`}>
       {items.map((s) => {
-        const n = services.findIndex((x) => x.id === s.id);
-
         if (compact) {
           return (
             <Link key={s.id} href={serviceHref(s)} className="group flex flex-col rounded-[22px] bg-white p-2.5" data-reveal>
-              <div className="media aspect-[4/3] rounded-[16px]">
+              <div className="media aspect-[4/3] rounded-[16px] lg:aspect-[5/2]">
                 <img src={s.img} alt={s.alt} loading="lazy" className="transition-transform duration-1000 group-hover:scale-105" />
               </div>
               <div className="flex flex-1 items-end justify-between gap-3 px-2 pt-5 pb-2">
-                <div>
-                  <span className="font-serif text-sm text-accent italic">{pad(n)}</span>
-                  <h3 className="font-serif text-[28px] leading-none">{s.title}</h3>
-                </div>
+                <h3 className="font-serif text-[24px] leading-none">{s.title}</h3>
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover:-rotate-45">
                   <Arrow size={14} />
                 </span>
@@ -38,54 +35,29 @@ export default function ServiceCards({ items, compact = false }) {
 
         const wide = s.featured;
         return (
-          <Link
+          <article
             key={s.id}
-            href="/#contact"
-            data-service={s.title}
-            aria-label={`${s.cta}: ${s.title}`}
-            className={`group relative flex min-h-[290px] items-end sm:min-h-[340px] overflow-hidden rounded-[var(--radius-card)] bg-[#222] text-white lg:min-h-[380px] ${
-              wide ? "sm:col-span-2" : ""
+            className={`group relative flex w-[84vw] shrink-0 snap-start flex-col rounded-[var(--radius-card)] p-2.5 sm:w-auto ${
+              wide ? "bg-steel-1 text-white sm:col-span-2 lg:grid lg:grid-cols-[1fr_1.15fr]" : "bg-white xl:grid xl:grid-cols-[0.72fr_1fr]"
             }`}
             data-reveal
           >
-            <img
-              src={s.img}
-              alt=""
-              loading="lazy"
-              className="absolute inset-0 size-full object-cover transition-transform duration-1000 group-hover:scale-105"
-            />
-            <div
-              className={`absolute inset-0 ${
-                wide
-                  ? "bg-[linear-gradient(90deg,rgba(8,10,14,0.88),rgba(8,10,14,0.4)_70%,rgba(8,10,14,0.1))]"
-                  : "bg-[linear-gradient(0deg,rgba(8,10,14,0.92)_0%,rgba(8,10,14,0.7)_45%,rgba(8,10,14,0.1)_100%)]"
-              }`}
-            />
-
-            <div className={`relative z-10 flex w-full items-end justify-between gap-4 ${wide ? "max-sm:flex-wrap" : ""} p-[clamp(22px,3vw,40px)]`}>
-              <div className="min-w-0 flex-1">
-                <p className="flex items-center gap-3">
-                  <span className="font-serif text-[15px] text-accent-light italic">{pad(n)}</span>
-                  {s.tag && <span className="rounded-full bg-accent px-3 py-1 text-xs font-medium">{s.tag}</span>}
-                </p>
-                <h3 className={`mt-2 font-serif leading-none ${wide ? "text-[clamp(40px,5vw,72px)]" : "text-[clamp(34px,3vw,46px)]"}`}>
-                  {s.title}
-                </h3>
-                <p className="mt-3 max-w-[440px] text-[15px] text-white/80">{s.short}</p>
-              </div>
-
-              {wide ? (
-                <span className="pill pill-light">
-                  <span>{s.cta}</span>
-                  <span className="pill-icon"><Arrow size={14} /></span>
-                </span>
-              ) : (
-                <span className="mb-1 grid size-12 shrink-0 place-items-center rounded-full bg-white text-ink transition-transform duration-500 group-hover:-rotate-45">
-                  <Arrow size={16} />
-                </span>
-              )}
+            <div className={`media rounded-[20px] ${wide ? "aspect-[2/1] sm:aspect-[16/6] lg:aspect-auto lg:min-h-[270px]" : "aspect-[2/1] xl:aspect-auto"}`}>
+              <img src={wide ? s.sideImg : s.img} alt={wide ? "" : s.alt} loading="lazy" className={`transition-transform duration-1000 group-hover:scale-105 ${wide ? "lg:absolute lg:inset-0" : "xl:absolute xl:inset-0"}`} />
             </div>
-          </Link>
+            <div className={wide ? "self-center p-3.5 pt-5 sm:p-5 lg:px-[clamp(24px,3vw,44px)]" : "p-3.5 pt-4 xl:self-center xl:py-4 xl:pr-4 xl:pl-6"}>
+              <div className="flex items-center justify-between gap-4">
+                <h3 className={`font-serif leading-tight ${wide ? "text-[26px] sm:text-[clamp(28px,2.8vw,40px)]" : "text-[26px]"}`}>
+                  {/* The link covers the whole card */}
+                  <Link href={serviceHref(s)} className="after:absolute after:inset-0 after:rounded-[var(--radius-card)]">{s.title}</Link>
+                </h3>
+                <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-500 group-hover:-rotate-45 ${wide ? "bg-white text-ink" : "bg-ink text-white"}`}>
+                  <Arrow size={14} />
+                </span>
+              </div>
+              <p className={`mt-2.5 text-[15px] ${wide ? "leading-relaxed text-white/85 sm:text-base" : "leading-[1.5] text-muted"}`}>{s.short}</p>
+            </div>
+          </article>
         );
       })}
     </div>

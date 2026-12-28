@@ -1,31 +1,30 @@
-import { company, waLink } from "@/lib/data";
+import { waLink } from "@/lib/data";
 import { PillLink } from "./Arrow";
-import { PhoneIcon, WhatsAppIcon } from "./Icons";
+import { WhatsAppIcon } from "./Icons";
 
-/* The closing call to action used at the bottom of every page. */
+/* Photo call to action: one quote button and WhatsApp. `as` sets the heading level. */
 export default function CtaBand({
   title = <>Ready to build? <em>Let’s plan it together.</em></>,
   text = "Share your requirement and we will plan a site visit and send a written estimate.",
-  quote = "/#contact",
+  quote = "/contact/#quote",
   img = "/images/villa.jpg",
+  quoteLabel = "Get a free quote",
+  waLabel = "WhatsApp us",
+  as: Heading = "h2",
 }) {
   return (
-    <section className="py-[clamp(60px,8vw,100px)]">
+    <section className="py-[clamp(40px,5vw,72px)]">
       <div className="wrap">
-        <div className="relative flex min-h-[min(70vh,600px)] items-end overflow-hidden rounded-[36px] bg-[#222] text-white" data-reveal>
+        <div className="relative flex min-h-[min(56vh,460px)] items-end overflow-hidden rounded-[36px] bg-[#222] text-white" data-reveal>
           <img src={img} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,10,14,0.88),rgba(8,10,14,0.45)_70%,rgba(8,10,14,0.15))]" />
           <div className="relative z-10 max-w-[760px] p-[clamp(24px,5vw,72px)]">
-            <span className="slash text-white/70">/Get started</span>
-            <h2 className="text-[clamp(36px,4.6vw,64px)] leading-[1.04]">{title}</h2>
-            <p className="mt-5 max-w-[480px] text-white/80">{text}</p>
+            <Heading className="font-serif text-[clamp(30px,3.2vw,46px)] leading-[1.12] tracking-[-0.02em] text-balance">{title}</Heading>
+            <p className="mt-5 max-w-[480px] text-[17px] text-white/85">{text}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <PillLink href={quote} variant="light">Get a free quote</PillLink>
-              <a href={company.phoneHref} className="flex items-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-medium backdrop-blur transition-colors hover:bg-white/10">
-                <PhoneIcon size={16} /> {company.phone}
-              </a>
-              <a href={waLink()} target="_blank" rel="noopener" className="flex items-center gap-2 rounded-full bg-wa px-5 py-3 text-sm font-medium transition hover:brightness-95">
-                <WhatsAppIcon size={16} /> WhatsApp
+              <PillLink href={quote} variant="light">{quoteLabel}</PillLink>
+              <a href={waLink()} target="_blank" rel="noopener" className="btn btn-wa">
+                <WhatsAppIcon size={16} /> {waLabel}
               </a>
             </div>
           </div>

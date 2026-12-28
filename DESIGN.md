@@ -4,16 +4,20 @@ Keep these when adding or changing UI. Tokens live in `app/globals.css`.
 
 ## Shape (radius)
 - **Anything you click is a full pill** (`rounded-full`): buttons, nav links, menu button, tags, icon circles.
-- **Containers are rounded rectangles**: photo frames/cards use `--radius-card` (28px); inner tiles 16–22px; form inputs 14px.
+- **Containers are rounded rectangles**: photo frames/cards use `--radius-card` (28px); inner tiles 16–22px; form inputs 12px, 44px tall.
 - **Rule of thumb: an element inside a rounded container must not have a sharper corner than its parent** (a pill bar must hold pill buttons).
 - Use the shared classes (`.pill`, `.btn-dark`, `.media`) instead of one-off radii.
 
 ## Colour
-bg `#f4f3f0` · sand `#ecebe7` · ink `#111` · muted `#6b6b6b` · accent `#9a7650` · steel `#22364f` / `#5d7ea3` · WhatsApp `#1fae55`.
+bg `#f4f3f0` · sand `#ecebe7` · ink `#111` · muted `#636363` · accent `#9a7650` (large/decorative) · accent-dark `#7d5d3c` (small text, tags) · steel `#22364f` / `#5d7ea3` · WhatsApp `#1fae55`.
 Dark buttons turn accent on hover. Use accent sparingly.
 
 ## Type
 Headings: Bodoni Moda (serif, italic for the emphasised word). Body/UI: Inter.
+Sizes: page title max 60px, section heading (`.h2`) max 46px, sub-heading 24–34px. Keep headings at or below these.
+
+## Buttons
+One height: 44px on phones, 40px from `md` up. Buttons fit their label and are never stretched across a card (full width only on phones). Use `.pill` (`PillLink`) for the one main action, and `.btn` with `.btn-dark`, `.btn-line`, `.btn-accent` or `.btn-wa` for the rest. On a white card use `.btn-accent` for the phone button, not `.btn-line`. In side cards, stack the quote, phone and WhatsApp buttons at the width of the widest one.
 
 ## Layout & spacing
 - Content width: `.wrap` = `max-w-8xl` (88rem / 1408px), side padding `clamp(18px, 4vw, 48px)`.
@@ -21,10 +25,16 @@ Headings: Bodoni Moda (serif, italic for the emphasised word). Body/UI: Inter.
 - Anchor offset: `scroll-padding-top: 84px` (floating navbar).
 
 ## Navbar
-Floating white pill, 60px tall, max 1408px wide. Logo left, links centre, phone + "Get a free quote" right. Mobile: smaller pill with a round menu button.
+Floating white pill, 60px tall, max 1408px wide. Logo left, links centre, phone + "Get a free quote" right. **Collaboration is the main service**: it is first in every services list and leads the Services mega menu as the large navy card; the other four sit beside it with a photo each. It has no separate link in the bar. Mobile: smaller pill with a round menu button.
 
 ## Motion
 Minimal: fade-up on scroll (`data-reveal`), hover colour changes. No parallax or smooth-scroll libraries.
 
 ## CTAs
-One primary action everywhere: **Get a free quote** → `/#contact`. Service cards pre-select the service in the quote form.
+One primary action everywhere: **Get a free quote** (on the home page, **Fill the Enquiry Form**, as in the client's document). Home goes to `/#contact`, service pages to their own `#quote` form (service pre-selected), other pages to `/contact/#quote`. Clicking any of these opens the short lead popup (`LeadPopup`: name, phone, service), which changes to a thank-you message once submitted (nothing is stored or sent until the admin is built); the links stay as a fallback to the full form on the page. WhatsApp buttons use ink text on green for contrast.
+
+## Content that must stay honest
+- `samplesOnly` in `lib/data.js` shows the "representative images" note. Set it to false only when real RDS project photos are in.
+- **Home page copy** is in `lib/home.js`, word for word from the client's document. Fit the design to it; do not reword it.
+- `clients` stays empty until there are real ones with permission; until then the home page shows empty "Client logo" slots.
+- `testimonials` came with the client's document, without names. Confirm they are from real clients before launch. Add names or stars only when a client gave them.

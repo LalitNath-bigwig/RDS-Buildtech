@@ -1,90 +1,110 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { company, services, waLink } from "@/lib/data";
 import { Arrow } from "./Arrow";
-import { WhatsAppIcon } from "./Icons";
+import { CheckIcon, WhatsAppIcon } from "./Icons";
 
-const field =
-  "w-full rounded-[14px] border border-line bg-bg px-4 py-3.5 text-base text-ink outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15";
-const label = "flex flex-col gap-1.5 text-[13px] font-medium text-muted";
+// 16px text on phones stops iOS zooming in when a field is tapped.
+const base =
+  "w-full rounded-[12px] border border-line bg-bg px-3.5 text-base text-ink outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15 md:text-[15px]";
+const field = `${base} h-11`;
+const label = "flex flex-col gap-1 text-[13px] font-medium text-muted";
 
 /*
-  Static site, so there is no server to receive the form.
-  On submit it opens WhatsApp with the enquiry already written out.
-  To collect enquiries by email instead, point it at Formspree or Web3Forms.
-  A ?service=… link (from a service page) pre-selects the service.
+  Two states: the form, then a success message.
+  TODO before launch: nothing is stored or sent yet. Send the enquiry to the
+  admin in onSubmit and only call setSent once it has been saved.
+  Pass `service` to pre-select one; a ?service=… link does the same.
+  `plain` (home) leaves out the heading, the email link and "Not sure yet".
+  `popup` is the short version for LeadPopup: name, phone and service only.
+  `onDone` closes the popup from the success message.
 */
-export default function QuoteForm() {
-  const [sent, setSent] = useState(false);
-  const [service, setService] = useState("");
+export default function QuoteForm({ service: initial = "", popup = false, plain = false, onDone }) {
+  const [sent, setSent] = useState(null); // { name, phone, service, height } once submitted
+  const title = useRef(null);
+  const [service, setService] = useState(initial);
 
   useEffect(() => {
-    const valid = (s) => s && services.some((x) => x.title === s);
-    // From a link such as /contact/?service=Renovation
     const q = new URLSearchParams(window.location.search).get("service");
-    if (valid(q)) setService(q);
-    // From a service card on the same page (<a data-service="…" href="/#contact">)
-    const onClick = (e) => {
-      const s = e.target.closest?.("a[data-service]")?.dataset.service;
-      if (!valid(s)) return;
-      setService(s);
-      // Scroll even when the address already ends in #contact
-      setTimeout(() => document.getElementById("quote")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-    };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    if (q && services.some((x) => x.title === q)) setService(q);
   }, []);
+
+  // Move focus to the message, so it is read out and stays on screen.
+  useEffect(() => {
+    if (sent) title.current.focus();
+  }, [sent]);
 
   const onSubmit = (e) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const msg = [
-      "Hi RDS Buildtech, I would like a quote.",
-      `Name: ${f.get("name")}`,
-      `Phone: ${f.get("phone")}`,
-      `Service: ${f.get("service")}`,
-      f.get("location") && `Location: ${f.get("location")}`,
-      f.get("message") && `Details: ${f.get("message")}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
-    window.open(waLink(msg), "_blank", "noopener");
-    setSent(true);
+    const f = Object.fromEntries(new FormData(e.currentTarget));
+    // Keep the form's height, so the card does not jump when it changes.
+    setSent({ ...f, name: f.name.trim(), height: e.currentTarget.offsetHeight });
   };
 
-  return (
-    <form onSubmit={onSubmit} className="rounded-[30px] border border-line bg-white p-[clamp(24px,4vw,44px)]">
-      <h2 className="mb-1.5 font-serif text-[32px] leading-tight">Get a free quote</h2>
-      <p className="mb-7 text-sm text-muted">Tell us about your project and we will get back to you to discuss it.</p>
-      <div className="mb-7 grid gap-4 sm:grid-cols-2">
-        <label className={label}>Full name<input name="name" autoComplete="name" required className={field} /></label>
-        <label className={label}>Phone<input name="phone" type="tel" inputMode="tel" autoComplete="tel" required className={field} /></label>
-        <label className={label}>
-          Service needed
-          <select name="service" required value={service} onChange={(e) => setService(e.target.value)} className={field}>
-            <option value="" disabled>Select a service</option>
-            {services.map((s) => <option key={s.id}>{s.title}</option>)}
-            <option>Not sure yet</option>
-          </select>
-        </label>
-        <label className={label}>Site location<input name="location" placeholder="Area, Delhi" className={field} /></label>
-        <label className={`${label} sm:col-span-2`}>
-          Project details (optional)
-          <textarea name="message" rows={4} placeholder="Plot size, floors, budget, timeline…" className={`${field} resize-y`} />
-        </label>
+  const card = popup ? "p-6 sm:p-9" : "rounded-[var(--radius-card)] bg-white p-5 sm:p-7";
+
+  if (sent) {
+    const about = services.some((s) => s.title === sent.service) ? ` about ${sent.service.toLowerCase()}` : "";
+    return (
+      <div className={`${card} flex flex-col items-start justify-center`} style={{ minHeight: sent.height }}>
+        <span className="grid size-14 place-items-center rounded-full bg-steel-1 text-white"><CheckIcon size={24} /></span>
+        <h2 ref={title} tabIndex={-1} id={popup ? "lead-title" : undefined} className="mt-5 max-w-full text-[28px] leading-tight wrap-anywhere outline-none">Thank you, {sent.name}</h2>
+        <p className="mt-2 max-w-[40ch] text-[15px] leading-relaxed text-muted">
+          We have your enquiry{about}. We will call you on <span className="font-medium wrap-anywhere text-ink">{sent.phone}</span> to discuss it.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <button type="button" onClick={onDone || (() => setSent(null))} className="pill pill-dark">
+            {onDone ? "Done" : "Send another enquiry"}
+            <span className="pill-icon"><Arrow size={14} /></span>
+          </button>
+          <a href={waLink(`Hi RDS Buildtech, I am ${sent.name}. I just sent an enquiry${about}.`)} target="_blank" rel="noopener" className="flex min-h-11 items-center gap-2 text-sm text-ink underline underline-offset-4"><WhatsAppIcon size={16} /> Chat on WhatsApp</a>
+        </div>
       </div>
-      <button type="submit" className="pill pill-dark">
-        <span className="flex items-center gap-2"><WhatsAppIcon size={16} /> Send enquiry on WhatsApp</span>
-        <span className="pill-icon"><Arrow size={14} /></span>
-      </button>
-      <p className="mt-4 text-sm text-muted" role="status">
-        {sent ? (
-          <span className="font-medium text-accent">WhatsApp opened with your enquiry. Press send there and we will reply soon.</span>
-        ) : (
-          <>Prefer email? <a href={`mailto:${company.email}`} className="text-ink underline underline-offset-4">{company.email}</a></>
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} aria-label={plain ? "Enquiry form" : undefined} className={card}>
+      {!plain && <>
+      <h2 id={popup ? "lead-title" : undefined} className={popup ? "pr-12 text-[28px] leading-tight" : "text-[24px] leading-tight"}>Get a free quote</h2>
+      <p className="mt-1 mb-5 text-sm text-muted">{popup ? "Leave your name and number and we will get back to you." : "Share the basics and we will get back to you to discuss the rest."}</p>
+      </>}
+      <div className={`grid gap-3 ${popup ? "" : "sm:grid-cols-2"}`}>
+        <label className={label}>Name<input name="name" id={plain ? "enquiry-name" : undefined} autoComplete="name" required className={`${field} scroll-mt-20`} /></label>
+        <label className={label}>Phone<input name="phone" type="tel" inputMode="tel" autoComplete="tel" minLength={10} required className={field} /></label>
+        {!popup && <>
+        <label className={label}>Email Address<input name="email" type="email" autoComplete="email" placeholder="Optional" className={field} /></label>
+        <label className={label}>Property Location<input name="location" placeholder="Optional" className={field} /></label>
+        <label className={label}>Plot Size<input name="plotSize" placeholder="Optional" className={field} /></label>
+        </>}
+        <label className={label}>
+          Service Required
+          <span className="relative">
+            <select name="service" aria-label="Service Required" required value={service} onChange={(e) => setService(e.target.value)} className={`${field} appearance-none pr-10`}>
+              <option value="" disabled>Select a service</option>
+              {services.map((s) => <option key={s.id}>{s.title}</option>)}
+              {!plain && <option>Not sure yet</option>}
+            </select>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-ink">
+              <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+            </svg>
+          </span>
+        </label>
+        {!popup && (
+          <label className={`${label} sm:col-span-2`}>
+            Message
+            <textarea name="message" rows={3} placeholder="Optional" className={`${base} resize-y py-2.5 leading-snug`} />
+          </label>
         )}
-      </p>
+      </div>
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <button type="submit" className="pill pill-dark">
+          Request a Call Back
+          <span className="pill-icon"><Arrow size={14} /></span>
+        </button>
+        {!plain && <p className="text-sm text-muted">or <a href={`mailto:${company.email}`} className="text-ink underline underline-offset-4">email us</a></p>}
+      </div>
     </form>
   );
 }
