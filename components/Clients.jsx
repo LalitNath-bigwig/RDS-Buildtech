@@ -15,68 +15,51 @@ const sampleMarks = [
   <path key="e" d="M3 28 13 6l6 12 3-5 7 15z" />,
 ];
 
-/* Shows real client names or logos once `clients` in lib/data.js is filled in.
-   Until then the home page (which passes `text`) shows sample logos (real brands as a mockup on the dev server only), and
-   other pages say who the services are for. */
-export default function Clients({ id, className = "", title, text }) {
-  const real = clients.length > 0;
+// Real clients from lib/data.js once listed. Until then, sample logos (real
+// brands as a mockup on the dev server only).
+const slots = clients;
 
-  if (text) {
-    const slots = real ? clients : isDev ? devLogos : Array.from({ length: 5 }, () => null);
-    return (
-      <section id={id} className={`py-[clamp(52px,6vw,88px)] ${className}`}>
-        <div className="wrap">
-          <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20" data-reveal>
-            <h2 className="h2">{title}</h2>
-            <p className="font-serif text-[clamp(19px,1.6vw,23px)] leading-[1.5]">{text}</p>
-          </div>
-        </div>
-        {/* Endless strip: two identical halves slide left by one half. Each half
-            repeats the logos enough to fill a wide screen; only the first set is
-            read out. */}
-        <div className="marquee mt-10 overflow-hidden bg-white" data-reveal>
-          <div className="marquee-track flex w-max">
-            {[0, 1].map((half) => (
-              <ul key={half} aria-hidden={half === 1 || undefined} className="flex shrink-0 items-center">
-                {Array.from({ length: Math.ceil(14 / slots.length) }, (_, n) =>
-                  slots.map((c, i) => (
-                    <li key={`${n}-${i}`} aria-hidden={n > 0 || undefined} className="grid h-28 w-[200px] shrink-0 place-items-center px-5 sm:w-[240px]">
-                      {!c ? (
-                        <span className="flex items-center gap-2.5 text-ink/55">
-                          <svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">{sampleMarks[i]}</svg>
-                          <span className="text-[15px] font-semibold whitespace-nowrap">Sample logo</span>
-                        </span>
-                      ) : c.logo ? <img src={c.logo} alt={c.name} className="h-16 w-40 max-w-full object-contain" /> : <span className="text-center font-serif text-[21px] leading-tight">{c.name}</span>}
-                    </li>
-                  )),
-                )}
-              </ul>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
-
+/* Endless strip: two identical halves slide left by one half. Each half repeats
+   the logos enough to fill a wide screen; only the first set is read out. */
+function LogoStrip() {
   return (
-    <section id={id} className={`py-[clamp(60px,7vw,104px)] ${className}`}>
-      <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <div data-reveal>
-          <h2 className="h2">Our clients, <em>and what they build.</em></h2>
-          <p className="mt-5 max-w-[360px] text-muted">
-            {real ? "Some of the people and businesses we have worked with." : "From a single home to a full redevelopment, these are the people we work for."}
-          </p>
-        </div>
-        {real ? (
-          <ul className="grid grid-cols-2 items-center gap-x-10 gap-y-8 sm:grid-cols-3" data-reveal>
-            {clients.map((c) => (
-              <li key={c.name}>
-                {c.logo ? <img src={c.logo} alt={c.name} loading="lazy" className="max-h-14 w-auto grayscale" /> : <span className="font-serif text-[26px] leading-tight">{c.name}</span>}
-              </li>
-            ))}
+    <div className="marquee mt-10 overflow-hidden bg-white" data-reveal>
+      <div className="marquee-track flex w-max">
+        {[0, 1].map((half) => (
+          <ul key={half} aria-hidden={half === 1 || undefined} className="flex shrink-0 items-center">
+            {Array.from({ length: Math.ceil(14 / slots.length) }, (_, n) =>
+              slots.map((c, i) => (
+                <li key={`${n}-${i}`} aria-hidden={n > 0 || undefined} className="grid h-28 w-[200px] shrink-0 place-items-center px-5 sm:w-[240px]">
+                  {!c ? (
+                    <span className="flex items-center gap-2.5 text-ink/55">
+                      <svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">{sampleMarks[i]}</svg>
+                      <span className="text-[15px] font-semibold whitespace-nowrap">Sample logo</span>
+                    </span>
+                  ) : c.logo ? <img src={c.logo} alt={c.name} className="h-16 w-40 max-w-full object-contain" /> : <span className="text-center font-serif text-[21px] leading-tight">{c.name}</span>}
+                </li>
+              )),
+            )}
           </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* Client logo strip, below a paragraph (home page, which passes `text`) or
+   below the list of who the services are for (About page). */
+export default function Clients({ id, className = "", title = <>Our clients, <em>and what they build.</em></>, text }) {
+  return (
+    <section id={id} className={`py-[clamp(52px,6vw,88px)] ${className}`}>
+      <div className="wrap grid gap-x-20 gap-y-5 lg:grid-cols-[0.8fr_1.2fr]" data-reveal>
+        <div>
+          <h2 className="h2">{title}</h2>
+          {!text && <p className="mt-5 max-w-[360px] text-muted">From a single home to a full redevelopment, these are the people we work for.</p>}
+        </div>
+        {text ? (
+          <p className="font-serif text-[clamp(19px,1.6vw,23px)] leading-[1.5]">{text}</p>
         ) : (
-          <ul className="border-t border-line" data-reveal>
+          <ul className="border-t border-line">
             {clientTypes.map((c) => (
               <li key={c.title} className="border-b border-line">
                 <Link href={serviceHref(getService(c.service))} className="group flex items-center justify-between gap-6 py-5">
@@ -91,6 +74,7 @@ export default function Clients({ id, className = "", title, text }) {
           </ul>
         )}
       </div>
+      <LogoStrip />
     </section>
   );
 }
