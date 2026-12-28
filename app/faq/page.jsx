@@ -1,12 +1,21 @@
 import PageHero from "@/components/PageHero";
+import PageLinks from "@/components/PageLinks";
 import FaqList from "@/components/FaqList";
 import QuickContact from "@/components/QuickContact";
-import { faqGroups } from "@/lib/data";
+import { TextLink } from "@/components/Arrow";
+import { faqGroups, getService, serviceHref } from "@/lib/data";
 
 export const metadata = {
   title: "Construction & Collaboration FAQs | RDS Buildtech",
   description:
     "Answers on estimates, construction, grey structure, renovation, interiors and builder collaboration in Delhi. Ask RDS Buildtech anything else.",
+};
+
+// Services to link under each group of questions.
+const groupServices = {
+  construction: ["construction", "grey-structure"],
+  renovation: ["renovation", "interior-design"],
+  collaboration: ["collaboration"],
 };
 
 export default function FaqPage() {
@@ -33,10 +42,16 @@ export default function FaqPage() {
             <section key={g.id} id={g.id}>
               <h2 className="mb-6 text-[clamp(25px,2.3vw,34px)] leading-tight">{g.title}</h2>
               <FaqList items={g.items} openFirst={i === 0} />
+              {groupServices[g.id] && (
+                <p className="mt-6 flex flex-wrap gap-x-7 gap-y-4">
+                  {groupServices[g.id].map((id) => <TextLink key={id} href={serviceHref(getService(id))}>{getService(id).title} service</TextLink>)}
+                </p>
+              )}
             </section>
           ))}
         </div>
       </div>
+      <PageLinks current="/faq/" />
       <QuickContact form="/contact/#quote" />
     </>
   );

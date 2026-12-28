@@ -1,4 +1,5 @@
-import { projects, samplesOnly } from "@/lib/data";
+import Link from "next/link";
+import { catHref, projects, samplesOnly } from "@/lib/data";
 import { projectsCopy } from "@/lib/home";
 import { TextLink } from "./Arrow";
 
@@ -25,7 +26,7 @@ export default function ProjectShowcase({ id }) {
                 <img src={p.img} alt={p.title} loading="lazy" />
               </div>
               <h3 className="px-1 pt-4 font-serif text-[24px] leading-tight">{p.title}</h3>
-              <p className="px-1 pt-1 text-sm text-muted">{p.cat}</p>
+              <Link href={catHref(p.cat)} className="mx-1 inline-block py-1 text-sm text-muted underline decoration-ink/25 underline-offset-4 transition-colors hover:text-accent-dark">{p.cat}</Link>
             </article>
           ))}
         </div>

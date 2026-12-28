@@ -28,7 +28,7 @@ One height: 44px on phones, 40px from `md` up. Buttons fit their label and are n
 Floating white pill, 60px tall, max 1408px wide. Logo left, links centre, phone + "Get a free quote" right. **Collaboration is the main service**: it is first in every services list and leads the Services mega menu as the large navy card; the other four sit beside it with a photo each. It has no separate link in the bar. Mobile: smaller pill with a round menu button.
 
 ## Motion
-Minimal: fade-up on scroll (`data-reveal`), hover colour changes. No parallax or smooth-scroll libraries.
+Minimal: fade-up on scroll (`data-reveal`), hover colour changes. One moving strip only: the client logos on the home page (pauses on hover, still with reduced motion). No parallax or smooth-scroll libraries.
 
 ## CTAs
 One primary action everywhere: **Get a free quote** (on the home page, **Fill the Enquiry Form**, as in the client's document). Home goes to `/#contact`, service pages to their own `#quote` form (service pre-selected), other pages to `/contact/#quote`. Clicking any of these opens the short lead popup (`LeadPopup`: name, phone, service), which changes to a thank-you message once submitted (nothing is stored or sent until the admin is built); the links stay as a fallback to the full form on the page. WhatsApp buttons use ink text on green for contrast.
@@ -36,5 +36,5 @@ One primary action everywhere: **Get a free quote** (on the home page, **Fill th
 ## Content that must stay honest
 - `samplesOnly` in `lib/data.js` shows the "representative images" note. Set it to false only when real RDS project photos are in.
 - **Home page copy** is in `lib/home.js`, word for word from the client's document. Fit the design to it; do not reword it.
-- `clients` stays empty until there are real ones with permission; until then the home page shows empty "Client logo" slots.
+- `clients` stays empty until there are real ones with permission; until then the home page shows made-up marks labelled "Sample logo". Never use a real company's logo unless it is a client.
 - `testimonials` came with the client's document, without names. Confirm they are from real clients before launch. Add names or stars only when a client gave them.

@@ -115,7 +115,13 @@ export default function ServicePage({ id }) {
 
       <section className="py-[clamp(52px,6vw,88px)]">
         <div className="wrap">
-          <h2 className="mb-10 text-[clamp(28px,2.8vw,40px)] leading-tight" data-reveal>Our other services</h2>
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4" data-reveal>
+            <h2 className="text-[clamp(28px,2.8vw,40px)] leading-tight">Our other services</h2>
+            <div className="flex flex-wrap gap-x-7 gap-y-4">
+              <TextLink href="/projects/">Our projects</TextLink>
+              <TextLink href="/about/">About RDS Buildtech</TextLink>
+            </div>
+          </div>
           <ServiceCards items={others} compact />
         </div>
       </section>

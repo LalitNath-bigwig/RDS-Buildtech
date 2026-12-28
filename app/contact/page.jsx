@@ -1,6 +1,6 @@
 import PageHero from "@/components/PageHero";
+import PageLinks from "@/components/PageLinks";
 import ContactSection from "@/components/ContactSection";
-import { TextLink } from "@/components/Arrow";
 
 export const metadata = {
   title: "Contact RDS Buildtech | Builders in Shastri Nagar, Delhi",
@@ -18,12 +18,7 @@ export default function ContactPage() {
         actions={false}
       />
       <ContactSection />
-      <section className="bg-white py-[clamp(40px,5vw,64px)]">
-        <div className="wrap flex flex-wrap items-center justify-between gap-6">
-          <h2 className="text-[clamp(24px,2.2vw,32px)] leading-tight">Have a question first?</h2>
-          <TextLink href="/faq/">Read the FAQs</TextLink>
-        </div>
-      </section>
+      <PageLinks current="/contact/" title="Have a question first?" className="bg-white" />
     </>
   );
 }

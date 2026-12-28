@@ -1,4 +1,5 @@
 import PageHero from "./PageHero";
+import PageLinks from "./PageLinks";
 
 /* Shared layout for Terms and Privacy. */
 export default function LegalLayout({ title, crumb, lede, updated, sections }) {
@@ -23,6 +24,7 @@ export default function LegalLayout({ title, crumb, lede, updated, sections }) {
           ))}
         </div>
       </div>
+      <PageLinks />
     </>
   );
 }

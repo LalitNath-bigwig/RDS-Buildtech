@@ -1,4 +1,5 @@
 import PageHero from "@/components/PageHero";
+import PageLinks from "@/components/PageLinks";
 import ProjectGrid from "@/components/ProjectGrid";
 import CtaBand from "@/components/CtaBand";
 import { projects, samplesOnly } from "@/lib/data";
@@ -42,6 +43,7 @@ export default function ProjectsPage() {
           </dl>
         </div>
       </section>
+      <PageLinks current="/projects/" className="" />
       <CtaBand title={<>Planning something similar? <em>Let’s talk.</em></>} />
     </>
   );

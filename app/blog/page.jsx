@@ -1,4 +1,5 @@
 import PageHero from "@/components/PageHero";
+import PageLinks from "@/components/PageLinks";
 import CtaBand from "@/components/CtaBand";
 import PostCard from "@/components/PostCard";
 import { posts } from "@/lib/posts";
@@ -25,6 +26,7 @@ export default function BlogPage() {
           </ul>
         </div>
       </section>
+      <PageLinks current="/blog/" />
       <CtaBand />
     </>
   );

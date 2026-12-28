@@ -1,4 +1,5 @@
 import PageHero from "@/components/PageHero";
+import PageLinks from "@/components/PageLinks";
 import ProcessSteps from "@/components/ProcessSteps";
 import CtaBand from "@/components/CtaBand";
 import Clients from "@/components/Clients";
@@ -70,6 +71,7 @@ export default function AboutPage() {
 
       <Clients />
       <ProcessSteps />
+      <PageLinks current="/about/" className="" />
       <CtaBand />
     </>
   );

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
+import PageLinks from "@/components/PageLinks";
 import CtaBand from "@/components/CtaBand";
 import { PillLink } from "@/components/Arrow";
 import { getService, serviceHref } from "@/lib/data";
@@ -54,6 +55,7 @@ export default async function PostPage({ params }) {
           </div>
         </div>
       </section>
+      <PageLinks />
       <CtaBand />
     </>
   );

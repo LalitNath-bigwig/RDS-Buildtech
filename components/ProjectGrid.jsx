@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { projectFilters } from "@/lib/data";
+import { catHref, projectFilters } from "@/lib/data";
 
 /* Project cards, all one size, with optional category filters. Details appear only when filled in. */
 export default function ProjectGrid({ items, filters = false }) {
@@ -35,7 +36,7 @@ export default function ProjectGrid({ items, filters = false }) {
               </div>
               <div className="flex items-baseline justify-between gap-3 px-1 pt-4">
                 <h3 className="font-serif text-[24px] leading-tight">{p.title}</h3>
-                <span className="shrink-0 text-sm text-muted">{p.cat}</span>
+                <Link href={catHref(p.cat)} className="shrink-0 py-1 text-sm text-muted underline decoration-ink/25 underline-offset-4 transition-colors hover:text-accent-dark">{p.cat}</Link>
               </div>
               {facts.length > 0 && <p className="px-1 pt-1 text-sm text-muted">{facts.join(", ")}</p>}
             </article>
