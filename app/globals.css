@@ -78,6 +78,7 @@
 
 /* ============ Home hero (see Hero.jsx) ============ */
 .hero-name { font-size: 14cqw; line-height: 1; letter-spacing: -0.035em; margin-left: -0.03em; }
+@media (width < 40rem) { .hero-name { font-size: 13cqw; } }
 /* Below 1280px: photo along the bottom, fading up into the blue */
 .hero-photo {
   position: absolute; inset: auto -2px -2px; height: clamp(210px, 46cqw, 400px);
