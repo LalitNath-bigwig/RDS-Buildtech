@@ -5,7 +5,7 @@ import { services, serviceHref } from "@/lib/data";
 import QuoteForm from "./QuoteForm";
 
 /*
-  Short lead form in a popup. Any link that points to a form (#quote or
+  Enquiry form in a popup, with the same fields as the home page form. Any link that points to a form (#quote or
   #contact) opens it, so a new CTA only needs the usual href. Without
   JavaScript, or in a new tab, the link still goes to the form on the page.
 */
@@ -50,10 +50,10 @@ export default function LeadPopup() {
       aria-labelledby="lead-title"
       onClose={() => setLead(null)}
       onPointerDown={(e) => { if (e.target === ref.current) close(); }}
-      className="lead-popup m-auto max-h-[calc(100dvh-24px)] w-[min(820px,calc(100%-24px))] max-w-none overflow-y-auto overscroll-contain rounded-[var(--radius-card)] bg-white text-ink outline-none backdrop:bg-ink/65"
+      className="lead-popup m-auto max-h-[calc(100dvh-24px)] w-[min(940px,calc(100%-24px))] max-w-none overflow-y-auto overscroll-contain rounded-[var(--radius-card)] bg-white text-ink outline-none backdrop:bg-ink/65"
     >
       {lead && (
-        <div className="relative grid md:grid-cols-[0.85fr_1fr]">
+        <div className="relative grid md:grid-cols-[0.65fr_1fr]">
           <div className="relative m-3 mr-0 overflow-hidden rounded-[18px] bg-sand max-md:hidden">
             <img src="/images/hero.jpg" alt="" className="absolute inset-0 size-full object-cover" />
           </div>

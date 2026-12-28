@@ -3,14 +3,14 @@ import { heroCta } from "@/lib/home";
 import { PillLink } from "./Arrow";
 import { PhoneIcon, WhatsAppIcon } from "./Icons";
 
-/* Call to action after the hero, framed by two photos: form, WhatsApp or call. */
+/* Call to action after the hero, framed by two photos (not on phones): form, WhatsApp or call. */
 export default function Intro() {
   return (
-    <section className="relative overflow-hidden py-[clamp(72px,9.5vw,150px)] max-sm:pt-[250px] max-sm:pb-[290px]">
-      <div className="absolute top-[12%] left-0 aspect-[4/3.2] w-[clamp(160px,24vw,340px)] overflow-hidden rounded-r-[40px] max-sm:top-10 max-sm:w-[46vw]" data-reveal>
+    <section className="relative overflow-hidden py-[clamp(72px,9.5vw,150px)]">
+      <div className="absolute top-[12%] left-0 aspect-[4/3.2] w-[clamp(160px,24vw,340px)] overflow-hidden rounded-r-[40px] max-sm:hidden" data-reveal>
         <img src="/images/hero.jpg" alt="Contemporary home exterior" loading="lazy" className="size-full object-cover" />
       </div>
-      <div className="absolute right-0 bottom-[10%] aspect-[4/4.4] w-[clamp(160px,24vw,340px)] overflow-hidden rounded-l-[40px] max-sm:bottom-8 max-sm:w-[46vw]" data-reveal>
+      <div className="absolute right-0 bottom-[10%] aspect-[4/4.4] w-[clamp(160px,24vw,340px)] overflow-hidden rounded-l-[40px] max-sm:hidden" data-reveal>
         <img src="/images/house2.jpg" alt="Modern white home with a pool" loading="lazy" className="size-full object-cover" />
       </div>
 

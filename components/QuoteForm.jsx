@@ -17,7 +17,7 @@ const label = "flex flex-col gap-1 text-[13px] font-medium text-muted";
   admin in onSubmit and only call setSent once it has been saved.
   Pass `service` to pre-select one; a ?service=… link does the same.
   `plain` (home) leaves out the heading, the email link and "Not sure yet".
-  `popup` is the short version for LeadPopup: name, phone and service only.
+  `popup` is the LeadPopup version: same fields as home, some side by side on phones.
   `onDone` closes the popup from the success message.
 */
 export default function QuoteForm({ service: initial = "", popup = false, plain = false, onDone }) {
@@ -42,7 +42,9 @@ export default function QuoteForm({ service: initial = "", popup = false, plain 
     setSent({ ...f, name: f.name.trim(), height: e.currentTarget.offsetHeight });
   };
 
-  const card = popup ? "p-6 sm:p-9" : "rounded-[var(--radius-card)] bg-white p-5 sm:p-7";
+  const card = popup ? "p-5 sm:p-8" : "rounded-[var(--radius-card)] bg-white p-5 sm:p-7";
+
+  const wide = popup ? `${label} max-sm:col-span-2` : label;
 
   if (sent) {
     const about = services.some((s) => s.title === sent.service) ? ` about ${sent.service.toLowerCase()}` : "";
@@ -68,35 +70,31 @@ export default function QuoteForm({ service: initial = "", popup = false, plain 
     <form onSubmit={onSubmit} aria-label={plain ? "Enquiry form" : undefined} className={card}>
       {!plain && <>
       <h2 id={popup ? "lead-title" : undefined} className={popup ? "pr-12 text-[28px] leading-tight" : "text-[24px] leading-tight"}>Get a free quote</h2>
-      <p className="mt-1 mb-5 text-sm text-muted">{popup ? "Leave your name and number and we will get back to you." : "Share the basics and we will get back to you to discuss the rest."}</p>
+      <p className="mt-1 mb-5 text-sm text-muted">Share the basics and we will get back to you to discuss the rest.</p>
       </>}
-      <div className={`grid gap-3 ${popup ? "" : "sm:grid-cols-2"}`}>
-        <label className={label}>Name<input name="name" id={plain ? "enquiry-name" : undefined} autoComplete="name" required className={`${field} scroll-mt-20`} /></label>
+      <div className={`grid gap-3 ${popup ? "grid-cols-2" : "sm:grid-cols-2"}`}>
+        <label className={label}>Name<input name="name" autoComplete="name" required className={field} /></label>
         <label className={label}>Phone<input name="phone" type="tel" inputMode="tel" autoComplete="tel" minLength={10} required className={field} /></label>
-        {!popup && <>
-        <label className={label}>Email Address<input name="email" type="email" autoComplete="email" placeholder="Optional" className={field} /></label>
+        <label className={wide}>Email Address<input name="email" type="email" autoComplete="email" placeholder="Optional" className={field} /></label>
         <label className={label}>Property Location<input name="location" placeholder="Optional" className={field} /></label>
         <label className={label}>Plot Size<input name="plotSize" placeholder="Optional" className={field} /></label>
-        </>}
-        <label className={label}>
+        <label className={wide}>
           Service Required
           <span className="relative">
             <select name="service" aria-label="Service Required" required value={service} onChange={(e) => setService(e.target.value)} className={`${field} appearance-none pr-10`}>
               <option value="" disabled>Select a service</option>
               {services.map((s) => <option key={s.id}>{s.title}</option>)}
-              {!plain && <option>Not sure yet</option>}
+              {!plain && !popup && <option>Not sure yet</option>}
             </select>
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-ink">
               <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
             </svg>
           </span>
         </label>
-        {!popup && (
-          <label className={`${label} sm:col-span-2`}>
-            Message
-            <textarea name="message" rows={3} placeholder="Optional" className={`${base} resize-y py-2.5 leading-snug`} />
-          </label>
-        )}
+        <label className={`${label} ${popup ? "col-span-2" : "sm:col-span-2"}`}>
+          Message
+          <textarea name="message" rows={popup ? 2 : 3} placeholder="Optional" className={`${base} resize-y py-2.5 leading-snug`} />
+        </label>
       </div>
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
         <button type="submit" className="pill pill-dark">

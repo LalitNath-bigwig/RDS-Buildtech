@@ -69,7 +69,7 @@ export default function Footer() {
       {/* Mobile: bottom action bar */}
       <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t border-line bg-bg/95 p-2.5 pb-[max(10px,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
         <a href={company.phoneHref} className="flex items-center justify-center gap-1.5 rounded-full bg-white py-3 text-sm font-medium"><PhoneIcon size={16} /> Call</a>
-        <a href={waLink()} target="_blank" rel="noopener" className="flex items-center justify-center gap-1.5 rounded-full bg-wa py-3 text-sm font-medium text-ink"><WhatsAppIcon size={16} /> WhatsApp</a>
+        <a href={waLink()} target="_blank" rel="noopener" className="flex items-center justify-center gap-1.5 rounded-full bg-wa py-3 text-sm font-medium text-white"><WhatsAppIcon size={16} /> WhatsApp</a>
         <Link href="/contact/#quote" className="flex items-center justify-center rounded-full bg-ink py-3 text-sm font-medium text-white">Free quote</Link>
       </div>
     </>

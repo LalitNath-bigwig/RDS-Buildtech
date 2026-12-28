@@ -207,7 +207,7 @@ export default function Navbar() {
         </nav>
         <div className="mt-auto grid grid-cols-2 gap-3 pt-10 text-sm font-medium">
           <a href={company.phoneHref} className="flex items-center justify-center gap-2 rounded-full bg-white py-3.5 text-ink"><PhoneIcon size={16} /> Call</a>
-          <a href={waLink()} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 rounded-full bg-wa py-3.5 text-ink"><WhatsAppIcon size={16} /> WhatsApp</a>
+          <a href={waLink()} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 rounded-full bg-wa py-3.5 text-white"><WhatsAppIcon size={16} /> WhatsApp</a>
         </div>
       </div>
     </>

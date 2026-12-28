@@ -9,7 +9,7 @@ Keep these when adding or changing UI. Tokens live in `app/globals.css`.
 - Use the shared classes (`.pill`, `.btn-dark`, `.media`) instead of one-off radii.
 
 ## Colour
-bg `#f4f3f0` · sand `#ecebe7` · ink `#111` · muted `#636363` · accent `#9a7650` (large/decorative) · accent-dark `#7d5d3c` (small text, tags) · steel `#22364f` / `#5d7ea3` · WhatsApp `#1fae55`.
+bg `#f4f3f0` · sand `#ecebe7` · ink `#111` · muted `#636363` · accent `#9a7650` (large/decorative) · accent-dark `#7d5d3c` (small text, tags) · steel `#22364f` / `#5d7ea3` · WhatsApp `#14833f`.
 Dark buttons turn accent on hover. Use accent sparingly.
 
 ## Type
@@ -31,10 +31,13 @@ Floating white pill, 60px tall, max 1408px wide. Logo left, links centre, phone 
 Minimal: fade-up on scroll (`data-reveal`), hover colour changes. One moving strip only: the client logos on the home page (pauses on hover, still with reduced motion). No parallax or smooth-scroll libraries.
 
 ## CTAs
-One primary action everywhere: **Get a free quote** (on the home page, **Fill the Enquiry Form**, as in the client's document). Home goes to `/#contact`, service pages to their own `#quote` form (service pre-selected), other pages to `/contact/#quote`. Clicking any of these opens the short lead popup (`LeadPopup`: name, phone, service), which changes to a thank-you message once submitted (nothing is stored or sent until the admin is built); the links stay as a fallback to the full form on the page. WhatsApp buttons use ink text on green for contrast.
+One primary action everywhere: **Get a free quote** (on the home page, **Fill the Enquiry Form**, as in the client's document). Home goes to `/#contact`, service pages to their own `#quote` form (service pre-selected), other pages to `/contact/#quote`. Clicking any of these opens the lead popup (`LeadPopup`, same fields as the home form), which changes to a thank-you message once submitted (nothing is stored or sent until the admin is built); the links stay as a fallback to the full form on the page. WhatsApp buttons use white text; the green is a deep one so the white stays readable (4.8:1).
 
 ## Content that must stay honest
 - `samplesOnly` in `lib/data.js` shows the "representative images" note. Set it to false only when real RDS project photos are in.
 - **Home page copy** is in `lib/home.js`, word for word from the client's document. Fit the design to it; do not reword it.
 - `clients` stays empty until there are real ones with permission; until then the home page shows made-up marks labelled "Sample logo". Never use a real company's logo unless it is a client.
 - `testimonials` came with the client's document, without names. Confirm they are from real clients before launch. Add names or stars only when a client gave them.
+
+## Home hero
+Navy card with the house photo and an oversized "RDS Buildtech" passing behind the roof (from 1280px up; flat above the text below that). The house is cut out with `.hero-roof`; changing the photo means redrawing that clip-path. The name is the one oversized piece of type on the page; the heading limits above still apply everywhere else.

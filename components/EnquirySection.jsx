@@ -1,7 +1,6 @@
 import QuoteForm from "./QuoteForm";
 import { company, steps, waLink } from "@/lib/data";
-import { Arrow } from "./Arrow";
-import { WhatsAppIcon } from "./Icons";
+import { PhoneIcon, WhatsAppIcon } from "./Icons";
 
 /* Closing section beside the enquiry form: what happens next, or on the home
    page (which passes `text`) a paragraph, two buttons and a photo. */
@@ -15,8 +14,7 @@ export default function EnquirySection({ id = "quote", service = "", title = <>T
             <p className="mt-5 max-w-[560px] text-[17px] text-muted">{text}</p>
             <div className="mt-7 flex flex-wrap gap-2.5">
               <a href={waLink()} target="_blank" rel="noopener" className="btn btn-wa"><WhatsAppIcon size={16} /> Chat on WhatsApp</a>
-              {/* The form is right here, so go to its first field instead of the popup */}
-              <a href="#enquiry-name" className="pill pill-dark">Fill the Enquiry Form<span className="pill-icon"><Arrow size={14} /></span></a>
+              <a href={company.phoneHref} className="btn btn-line"><PhoneIcon size={16} /> Call Now</a>
             </div>
             <div className="media mt-8 min-h-[140px] flex-1 max-lg:hidden">
               <img src="/images/collab.jpg" alt="" loading="lazy" className="absolute inset-0" />
