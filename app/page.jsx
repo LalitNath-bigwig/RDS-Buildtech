@@ -50,7 +50,7 @@ export default function Home() {
       <Clients id="clients" title={heading(clientsCopy.title)} text={clientsCopy.text} />
       <Testimonials id="testimonials" />
       <BlogTeaser id="blog" />
-      <FaqSection id="faq" items={faq.items} title={heading(faq.title)} text="" className="bg-white" more />
+      <FaqSection image="/images/office.jpg" id="faq" items={faq.items} title={heading(faq.title)} text="" className="bg-white" more />
       <EnquirySection id="contact" title={heading(start.title)} text={start.text} />
     </>
   );

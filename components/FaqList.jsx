@@ -19,8 +19,9 @@ export default function FaqList({ items, openFirst = true }) {
   );
 }
 
-/** FAQ block with a heading on the left. */
-export function FaqSection({ items, title = <>Good to <em>know.</em></>, text = "Have a question that isn’t answered here? Call us, we’re happy to talk it through.", className = "", id, more = false }) {
+/** FAQ block with a heading on the left. `image` fills the space under it on
+    laptops; its shape is fixed so it does not resize as answers open. */
+export function FaqSection({ items, title = <>Good to <em>know.</em></>, text = "Have a question that isn’t answered here? Call us, we’re happy to talk it through.", className = "", id, more = false, image }) {
   return (
     <section id={id} className={`py-[clamp(52px,6vw,88px)] ${className}`}>
       <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
@@ -28,6 +29,11 @@ export function FaqSection({ items, title = <>Good to <em>know.</em></>, text = 
           <h2 className="h2">{title}</h2>
           {text && <p className="mt-5 max-w-[340px] text-[15px] text-muted">{text}</p>}
           {more && <div className="mt-6"><TextLink href="/faq/">All questions</TextLink></div>}
+          {image && (
+            <div className="media mt-9 aspect-[4/3] max-lg:hidden">
+              <img src={image} alt="" loading="lazy" className="absolute inset-0" />
+            </div>
+          )}
         </div>
         <div data-reveal><FaqList items={items} /></div>
       </div>
