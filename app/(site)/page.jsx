@@ -1,23 +1,23 @@
-import Hero from "@/components/Hero";
-import Intro from "@/components/Intro";
-import ServiceCards from "@/components/ServiceCards";
-import ProjectShowcase from "@/components/ProjectShowcase";
-import CtaBand from "@/components/CtaBand";
-import AboutSplit from "@/components/AboutSplit";
-import Clients from "@/components/Clients";
-import Testimonials from "@/components/Testimonials";
-import BlogTeaser from "@/components/BlogTeaser";
-import { FaqSection } from "@/components/FaqList";
-import EnquirySection from "@/components/EnquirySection";
-import { TextLink } from "@/components/Arrow";
-import { services } from "@/lib/data";
-import { meta, expertise, projectsCta, clientsCopy, faq, start } from "@/lib/home";
+import Hero from "@/components/sections/Hero";
+import Intro from "@/components/sections/Intro";
+import ServiceCards from "@/components/sections/ServiceCards";
+import ProjectShowcase from "@/components/sections/ProjectShowcase";
+import CtaBand from "@/components/sections/CtaBand";
+import AboutSplit from "@/components/sections/AboutSplit";
+import Clients from "@/components/sections/Clients";
+import Testimonials from "@/components/sections/Testimonials";
+import BlogTeaser from "@/components/sections/BlogTeaser";
+import { FaqSection } from "@/components/sections/FaqList";
+import EnquirySection from "@/components/sections/EnquirySection";
+import { TextLink } from "@/components/ui/Arrow";
+import { services } from "@/content/data";
+import { meta, expertise, projectsCta, clientsCopy, faq, start } from "@/content/home";
 
 export const metadata = meta;
 
 const heading = ([a, b]) => <>{a} <em>{b}</em></>;
 
-/* Section order and wording follow the client's home page document (lib/home.js). */
+/* Section order and wording follow the client's home page document (content/home.js). */
 export default function Home() {
   return (
     <>

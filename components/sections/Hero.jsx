@@ -1,7 +1,7 @@
-import { company } from "@/lib/data";
-import { hero } from "@/lib/home";
-import { PillLink } from "./Arrow";
-import { PhoneIcon } from "./Icons";
+import { company } from "@/content/data";
+import { hero } from "@/content/home";
+import { PillLink } from "@/components/ui/Arrow";
+import { PhoneIcon } from "@/components/ui/Icons";
 
 const [name, rest] = hero.title[0].split(": ");
 

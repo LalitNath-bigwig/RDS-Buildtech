@@ -1,6 +1,6 @@
-import QuoteForm from "./QuoteForm";
-import { company, steps, waLink } from "@/lib/data";
-import { PhoneIcon, WhatsAppIcon } from "./Icons";
+import QuoteForm from "@/components/forms/QuoteForm";
+import { company, steps, waLink } from "@/content/data";
+import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 /* Closing section beside the enquiry form: what happens next, or on the home
    page (which passes `text`) a paragraph, two buttons and a photo. */

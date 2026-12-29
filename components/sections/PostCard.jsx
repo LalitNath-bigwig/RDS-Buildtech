@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { postHref } from "@/lib/posts";
-import { Arrow } from "./Arrow";
+import { postHref } from "@/content/posts";
+import { Arrow } from "@/components/ui/Arrow";
 
 /*
   Compact guide card: photo on top, or beside the title below lg.

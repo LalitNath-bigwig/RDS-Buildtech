@@ -1,5 +1,5 @@
-import LegalLayout from "@/components/LegalLayout";
-import { company } from "@/lib/data";
+import LegalLayout from "@/components/layout/LegalLayout";
+import { company } from "@/content/data";
 
 export const metadata = {
   title: "Privacy Policy | RDS Buildtech",
@@ -10,7 +10,7 @@ export const metadata = {
 const sections = [
   { h: "Who we are", p: [`${company.legal}, ${company.address}, runs this website and handles the details you share with us.`] },
   { h: "What you share with us", p: ["When you contact us, you may give us your name, phone number, email address, site location, plot size and project details."] },
-  { h: "How the enquiry form works", p: ["The form does not save your details on this website. It opens WhatsApp with your message written out, and we receive it only when you press send.", "WhatsApp handles that message under its own privacy policy."] },
+  { h: "How the enquiry form works", p: ["When you send the form, we save the details you entered, with the date, the time and the page you sent it from, so our team can call you back. They are kept in a private admin area that needs a login.", "If you contact us on WhatsApp instead, WhatsApp handles that message under its own privacy policy."] },
   { h: "How we use your details", p: ["We use them to reply to you, plan a site visit, prepare an estimate and carry out work you agree to."] },
   { h: "Who else may receive them", p: ["We may share details with people who need them for your project, such as an architect, engineer or supplier, or where the law requires it."] },
   { h: "Google Maps and hosting", p: ["Our contact page shows a Google map, so Google may receive technical information such as your IP address. The company hosting this website may also keep standard visit logs."] },
@@ -20,5 +20,5 @@ const sections = [
 ];
 
 export default function PrivacyPage() {
-  return <LegalLayout crumb="Privacy Policy" title={<>Privacy <em>Policy</em></>} lede="What happens to the details you share with us." updated="28 December 2026" sections={sections} />;
+  return <LegalLayout crumb="Privacy Policy" title={<>Privacy <em>Policy</em></>} lede="What happens to the details you share with us." updated="29 December 2026" sections={sections} />;
 }

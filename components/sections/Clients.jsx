@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { clients, clientTypes, getService, serviceHref } from "@/lib/data";
-import { devLogos } from "@/lib/dev-logos";
-import { Arrow } from "./Arrow";
+import { clients, clientTypes, getService, serviceHref } from "@/content/data";
+import { devLogos } from "@/content/dev-logos";
+import { Arrow } from "@/components/ui/Arrow";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -15,7 +15,7 @@ const sampleMarks = [
   <path key="e" d="M3 28 13 6l6 12 3-5 7 15z" />,
 ];
 
-// Real clients from lib/data.js once listed. Until then, sample logos (real
+// Real clients from content/data.js once listed. Until then, sample logos (real
 // brands as a mockup on the dev server only).
 const slots = clients;
 

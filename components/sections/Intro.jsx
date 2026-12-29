@@ -1,7 +1,7 @@
-import { company, waLink } from "@/lib/data";
-import { heroCta } from "@/lib/home";
-import { PillLink } from "./Arrow";
-import { PhoneIcon, WhatsAppIcon } from "./Icons";
+import { company, waLink } from "@/content/data";
+import { heroCta } from "@/content/home";
+import { PillLink } from "@/components/ui/Arrow";
+import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 /* Call to action after the hero, framed by two photos (not on phones): form, WhatsApp or call. */
 export default function Intro() {

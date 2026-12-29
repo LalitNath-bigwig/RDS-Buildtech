@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PageHero from "@/components/PageHero";
-import PageLinks from "@/components/PageLinks";
-import CtaBand from "@/components/CtaBand";
-import { PillLink } from "@/components/Arrow";
-import { getService, serviceHref } from "@/lib/data";
-import { posts, getPost, postHref, postDate } from "@/lib/posts";
+import PageHero from "@/components/layout/PageHero";
+import PageLinks from "@/components/layout/PageLinks";
+import CtaBand from "@/components/sections/CtaBand";
+import { PillLink } from "@/components/ui/Arrow";
+import { getService, serviceHref } from "@/content/data";
+import { posts, getPost, postHref, postDate } from "@/content/posts";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }));

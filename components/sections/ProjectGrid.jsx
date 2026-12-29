@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { catHref, projectFilters } from "@/lib/data";
+import { catHref, projectFilters } from "@/content/data";
 
 /* Project cards, all one size, with optional category filters. Details appear only when filled in. */
 export default function ProjectGrid({ items, filters = false }) {

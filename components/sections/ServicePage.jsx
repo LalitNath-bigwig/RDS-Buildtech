@@ -1,15 +1,15 @@
-import PageHero from "./PageHero";
+import PageHero from "@/components/layout/PageHero";
 import ServiceCards from "./ServiceCards";
 import ProcessSteps from "./ProcessSteps";
 import ProjectGrid from "./ProjectGrid";
 import CompareTable from "./CompareTable";
 import EnquirySection from "./EnquirySection";
 import { FaqSection } from "./FaqList";
-import { PillLink, TextLink } from "./Arrow";
-import { CheckIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
-import { services, getService, projects, samplesOnly, company, waLink } from "@/lib/data";
-import { serviceExtras } from "@/lib/service-extras";
-import { getPost, postHref } from "@/lib/posts";
+import { PillLink, TextLink } from "@/components/ui/Arrow";
+import { CheckIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { services, getService, projects, samplesOnly, company, waLink } from "@/content/data";
+import { serviceExtras } from "@/content/service-extras";
+import { getPost, postHref } from "@/content/posts";
 
 /* Metadata for one service page. */
 export function serviceMetadata(id) {

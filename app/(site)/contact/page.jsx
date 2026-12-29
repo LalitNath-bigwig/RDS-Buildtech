@@ -1,6 +1,6 @@
-import PageHero from "@/components/PageHero";
-import PageLinks from "@/components/PageLinks";
-import ContactSection from "@/components/ContactSection";
+import PageHero from "@/components/layout/PageHero";
+import PageLinks from "@/components/layout/PageLinks";
+import ContactSection from "@/components/sections/ContactSection";
 
 export const metadata = {
   title: "Contact RDS Buildtech | Builders in Shastri Nagar, Delhi",

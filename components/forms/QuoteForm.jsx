@@ -1,9 +1,10 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { company, services, waLink } from "@/lib/data";
-import { Arrow } from "./Arrow";
-import { CheckIcon, WhatsAppIcon } from "./Icons";
+import { company, services, waLink } from "@/content/data";
+import { Arrow } from "@/components/ui/Arrow";
+import { CheckIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 // 16px text on phones stops iOS zooming in when a field is tapped.
 const base =
@@ -11,10 +12,16 @@ const base =
 const field = `${base} h-11`;
 const label = "flex flex-col gap-1 text-[13px] font-medium text-muted";
 
+// "/" is "Home", "/service/interior-design/" is "Interior Design".
+const pageName = (path) => {
+  const last = path.split("/").filter(Boolean).at(-1) || "home";
+  return last.slice(0, 80).replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+};
+
 /*
   Two states: the form, then a success message.
-  TODO before launch: nothing is stored or sent yet. Send the enquiry to the
-  admin in onSubmit and only call setSent once it has been saved.
+  The enquiry is saved through /api/leads and shows in the admin. The success
+  message appears only once it has been saved.
   Pass `service` to pre-select one; a ?service=… link does the same.
   `plain` (home) leaves out the heading, the email link and "Not sure yet".
   `popup` is the LeadPopup version: same fields as home, some side by side on phones.
@@ -22,8 +29,11 @@ const label = "flex flex-col gap-1 text-[13px] font-medium text-muted";
 */
 export default function QuoteForm({ service: initial = "", popup = false, plain = false, onDone }) {
   const [sent, setSent] = useState(null); // { name, phone, service, height } once submitted
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const title = useRef(null);
   const [service, setService] = useState(initial);
+  const source = `${pageName(usePathname())} ${popup ? "popup" : "page"}`; // shown in the admin
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("service");
@@ -35,11 +45,22 @@ export default function QuoteForm({ service: initial = "", popup = false, plain 
     if (sent) title.current.focus();
   }, [sent]);
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
+    if (busy) return;
     const f = Object.fromEntries(new FormData(e.currentTarget));
     // Keep the form's height, so the card does not jump when it changes.
-    setSent({ ...f, name: f.name.trim(), height: e.currentTarget.offsetHeight });
+    const height = e.currentTarget.offsetHeight;
+    setBusy(true);
+    setError("");
+    try {
+      const res = await fetch("/api/leads/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) });
+      if (res.ok) setSent({ ...f, name: f.name.trim(), height });
+      else setError((await res.json()).error);
+    } catch {
+      setError("Your enquiry was not sent.");
+    }
+    setBusy(false);
   };
 
   const card = popup ? "p-5 sm:p-8" : "rounded-[var(--radius-card)] bg-white p-5 sm:p-7";
@@ -93,12 +114,20 @@ export default function QuoteForm({ service: initial = "", popup = false, plain 
         </label>
         <label className={`${label} ${popup ? "col-span-2" : "sm:col-span-2"}`}>
           Message
-          <textarea name="message" rows={popup ? 2 : 3} placeholder="Optional" className={`${base} resize-y py-2.5 leading-snug`} />
+          <textarea name="message" maxLength={3000} rows={popup ? 2 : 3} placeholder="Optional" className={`${base} resize-y py-2.5 leading-snug`} />
         </label>
       </div>
+      <input type="hidden" name="source" value={source} />
+      {/* Only bots fill this in; the API ignores those enquiries. */}
+      <input name="hp_field" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      {error && (
+        <p role="alert" className="mt-4 text-sm text-red-700">
+          {error} You can also call us on <a href={company.phoneHref} className="font-medium whitespace-nowrap underline underline-offset-4">{company.phone}</a>.
+        </p>
+      )}
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <button type="submit" className="pill pill-dark">
-          Request a Call Back
+        <button type="submit" disabled={busy} className="pill pill-dark disabled:opacity-60">
+          {busy ? "Sending…" : "Request a Call Back"}
           <span className="pill-icon"><Arrow size={14} /></span>
         </button>
         {!plain && <p className="text-sm text-muted">or <a href={`mailto:${company.email}`} className="text-ink underline underline-offset-4">email us</a></p>}

@@ -1,4 +1,4 @@
-import ServicePage, { serviceMetadata } from "@/components/ServicePage";
+import ServicePage, { serviceMetadata } from "@/components/sections/ServicePage";
 
 export const metadata = serviceMetadata("interior-design");
 

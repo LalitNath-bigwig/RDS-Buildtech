@@ -1,5 +1,5 @@
-import { PlusIcon } from "./Icons";
-import { TextLink } from "./Arrow";
+import { PlusIcon } from "@/components/ui/Icons";
+import { TextLink } from "@/components/ui/Arrow";
 
 export default function FaqList({ items, openFirst = true }) {
   return (

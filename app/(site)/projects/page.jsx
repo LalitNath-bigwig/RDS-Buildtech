@@ -1,8 +1,8 @@
-import PageHero from "@/components/PageHero";
-import PageLinks from "@/components/PageLinks";
-import ProjectGrid from "@/components/ProjectGrid";
-import CtaBand from "@/components/CtaBand";
-import { projects, samplesOnly } from "@/lib/data";
+import PageHero from "@/components/layout/PageHero";
+import PageLinks from "@/components/layout/PageLinks";
+import ProjectGrid from "@/components/sections/ProjectGrid";
+import CtaBand from "@/components/sections/CtaBand";
+import { projects, samplesOnly } from "@/content/data";
 
 export const metadata = {
   title: "Construction & Interior Projects | RDS Buildtech Delhi",

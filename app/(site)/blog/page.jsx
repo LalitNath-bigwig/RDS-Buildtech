@@ -1,8 +1,8 @@
-import PageHero from "@/components/PageHero";
-import PageLinks from "@/components/PageLinks";
-import CtaBand from "@/components/CtaBand";
-import PostCard from "@/components/PostCard";
-import { posts } from "@/lib/posts";
+import PageHero from "@/components/layout/PageHero";
+import PageLinks from "@/components/layout/PageLinks";
+import CtaBand from "@/components/sections/CtaBand";
+import PostCard from "@/components/sections/PostCard";
+import { posts } from "@/content/posts";
 
 export const metadata = {
   title: "Building & Renovation Guides | RDS Buildtech",

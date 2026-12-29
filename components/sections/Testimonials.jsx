@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { testimonials } from "@/lib/data";
-import { testimonialsCopy } from "@/lib/home";
+import { testimonials } from "@/content/data";
+import { testimonialsCopy } from "@/content/home";
 
 function ArrowIcon({ back }) {
   return (
@@ -37,7 +37,7 @@ function Stars({ count }) {
 /*
   Client reviews: intro and arrows on the left, quote cards sliding off the
   right edge. Each card ends with the type of work, or the client's name and
-  details once those are added in lib/data.js.
+  details once those are added in content/data.js.
 */
 export default function Testimonials({ id }) {
   const rail = useRef(null);

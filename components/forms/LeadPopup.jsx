@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { services, serviceHref } from "@/lib/data";
+import { services, serviceHref } from "@/content/data";
 import QuoteForm from "./QuoteForm";
 
 /*

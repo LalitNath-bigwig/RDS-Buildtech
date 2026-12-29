@@ -1,9 +1,9 @@
-import PageHero from "@/components/PageHero";
-import PageLinks from "@/components/PageLinks";
-import ProcessSteps from "@/components/ProcessSteps";
-import CtaBand from "@/components/CtaBand";
-import Clients from "@/components/Clients";
-import { company, stats, strengths } from "@/lib/data";
+import PageHero from "@/components/layout/PageHero";
+import PageLinks from "@/components/layout/PageLinks";
+import ProcessSteps from "@/components/sections/ProcessSteps";
+import CtaBand from "@/components/sections/CtaBand";
+import Clients from "@/components/sections/Clients";
+import { company, stats, strengths } from "@/content/data";
 
 export const metadata = {
   title: "About RDS Buildtech | Builders in Delhi Since 2005",

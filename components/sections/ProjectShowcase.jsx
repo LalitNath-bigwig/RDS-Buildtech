@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { catHref, projects, samplesOnly } from "@/lib/data";
-import { projectsCopy } from "@/lib/home";
-import { TextLink } from "./Arrow";
+import { catHref, projects, samplesOnly } from "@/content/data";
+import { projectsCopy } from "@/content/home";
+import { TextLink } from "@/components/ui/Arrow";
 
 const pick = ["Apartment Living Room", "Kitchen Upgrade", "Modern Residence", "Office Fit-out"];
 

@@ -1,5 +1,5 @@
-import { about } from "@/lib/home";
-import { PillLink } from "./Arrow";
+import { about } from "@/content/home";
+import { PillLink } from "@/components/ui/Arrow";
 
 export default function AboutSplit({ id }) {
   return (

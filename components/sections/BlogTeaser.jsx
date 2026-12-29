@@ -1,6 +1,6 @@
-import { posts } from "@/lib/posts";
-import { blogTitle } from "@/lib/home";
-import { TextLink } from "./Arrow";
+import { posts } from "@/content/posts";
+import { blogTitle } from "@/content/home";
+import { TextLink } from "@/components/ui/Arrow";
 import PostCard from "./PostCard";
 
 export default function BlogTeaser({ id }) {

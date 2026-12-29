@@ -1,9 +1,9 @@
-import PageHero from "@/components/PageHero";
-import PageLinks from "@/components/PageLinks";
-import FaqList from "@/components/FaqList";
-import QuickContact from "@/components/QuickContact";
-import { TextLink } from "@/components/Arrow";
-import { faqGroups, getService, serviceHref } from "@/lib/data";
+import PageHero from "@/components/layout/PageHero";
+import PageLinks from "@/components/layout/PageLinks";
+import FaqList from "@/components/sections/FaqList";
+import QuickContact from "@/components/sections/QuickContact";
+import { TextLink } from "@/components/ui/Arrow";
+import { faqGroups, getService, serviceHref } from "@/content/data";
 
 export const metadata = {
   title: "Construction & Collaboration FAQs | RDS Buildtech",

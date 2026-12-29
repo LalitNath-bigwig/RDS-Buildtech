@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { serviceHref } from "@/lib/data";
-import { Arrow } from "./Arrow";
+import { serviceHref } from "@/content/data";
+import { Arrow } from "@/components/ui/Arrow";
 
 /*
   Service cards.

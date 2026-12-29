@@ -1,6 +1,6 @@
-import { waLink } from "@/lib/data";
-import { PillLink } from "./Arrow";
-import { WhatsAppIcon } from "./Icons";
+import { waLink } from "@/content/data";
+import { PillLink } from "@/components/ui/Arrow";
+import { WhatsAppIcon } from "@/components/ui/Icons";
 
 /* Photo call to action: one quote button and WhatsApp. `as` sets the heading level. */
 export default function CtaBand({

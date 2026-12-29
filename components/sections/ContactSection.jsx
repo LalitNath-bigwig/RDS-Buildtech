@@ -1,6 +1,6 @@
-import QuoteForm from "./QuoteForm";
-import { company, waLink } from "@/lib/data";
-import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./Icons";
+import QuoteForm from "@/components/forms/QuoteForm";
+import { company, waLink } from "@/content/data";
+import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 /* Contact page: details beside the form, map below. */
 export default function ContactSection() {

@@ -33,13 +33,24 @@ Floating white pill, 60px tall, max 1408px wide. Logo left (48px seal plus the n
 Minimal: fade-up on scroll (`data-reveal`), hover colour changes. One moving strip only: the client logos on the home page (pauses on hover, still with reduced motion). No parallax or smooth-scroll libraries.
 
 ## CTAs
-One primary action everywhere: **Get a free quote** (on the home page, **Fill the Enquiry Form**, as in the client's document). Home goes to `/#contact`, service pages to their own `#quote` form (service pre-selected), other pages to `/contact/#quote`. Clicking any of these opens the lead popup (`LeadPopup`, same fields as the home form), which changes to a thank-you message once submitted (nothing is stored or sent until the admin is built); the links stay as a fallback to the full form on the page. WhatsApp buttons use white text; the green is a deep one so the white stays readable (4.8:1).
+One primary action everywhere: **Get a free quote** (on the home page, **Fill the Enquiry Form**, as in the client's document). Home goes to `/#contact`, service pages to their own `#quote` form (service pre-selected), other pages to `/contact/#quote`. Clicking any of these opens the lead popup (`LeadPopup`, same fields as the home form), which changes to a thank-you message once submitted (only after `/api/leads` has saved it; an error keeps the form filled in and shows the phone number); the links stay as a fallback to the full form on the page. WhatsApp buttons use white text; the green is a deep one so the white stays readable (4.8:1).
 
 ## Content that must stay honest
-- `samplesOnly` in `lib/data.js` shows the "representative images" note. Set it to false only when real RDS project photos are in.
-- **Home page copy** is in `lib/home.js`, word for word from the client's document. Fit the design to it; do not reword it.
+- `samplesOnly` in `content/data.js` shows the "representative images" note. Set it to false only when real RDS project photos are in.
+- **Home page copy** is in `content/home.js`, word for word from the client's document. Fit the design to it; do not reword it.
 - `clients` stays empty until there are real ones with permission; until then the home page shows made-up marks labelled "Sample logo". Never use a real company's logo unless it is a client.
 - `testimonials` came with the client's document, without names. Confirm they are from real clients before launch. Add names or stars only when a client gave them.
 
 ## Home hero
 White card with black text, the name in gold (deep on white, bright over the sky), and the house photo (blue sky up to the top edge, fading into the white on the left), and an oversized "RDS Buildtech" passing behind the roof (from 1280px up; flat above the text below that). The house is cut out with `.hero-roof`; changing the photo means redrawing that clip-path. The name is the one oversized piece of type on the page; the heading limits above still apply everywhere else.
+
+## Admin (`/admin/`)
+Two pages: Dashboard (summary) and Leads (the full list). `AdminShell.jsx` holds the sidebar, top bar, profile menu and the leads both pages share. Both need a login (`/admin/login/`); the ID and password are `ADMIN_ID` and `ADMIN_PASSWORD` in the environment, never in the database. Public pages live in `app/(site)/` and use `SiteShell`; the admin has its own sidebar (`components/admin/Sidebar.jsx`). It lists features only (add a line to `sections` for a new one); lead statuses are a dropdown above the table, and `Stats.jsx` shows the same four totals on both pages. Do not add pages for other content unless asked. Never show made-up leads as real ones.
+
+## Folders
+- `app/`: pages (`(site)` public, `admin` panel) and the API (`api`).
+- `components/`: `layout` (navbar, footer, page frame), `sections` (page blocks), `forms`, `ui` (small shared pieces), `admin`.
+- `content/`: website text and data. `models/`: database models. `lib/`: server helpers and the lead status list.
+
+## API and data
+Route handlers in `app/api/`, server code in `lib/`, the lead's fields and rules in `models/Lead.js` (Mongoose). `proxy.js` (Next 16's name for middleware) is the one place that checks the admin login, for both `/admin/` and `/api/`. `POST /api/leads/` is public (the website form); `GET /api/leads/` and `PATCH /api/leads/:id/` need a login; `POST /api/login/` and `/api/logout/` manage it. MongoDB holds the leads only. Set the values from `.env.example` in `.env.local` and on the host. It holds customer details, so keep the address secret and back the database up. The site needs a host that runs Node; a plain static host cannot run the API.

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { LogoMark } from "./Logo";
-import { SmartLink } from "./Arrow";
-import { company, legalNav, nav, services, serviceHref, waLink } from "@/lib/data";
-import { PhoneIcon, WhatsAppIcon } from "./Icons";
+import { SmartLink } from "@/components/ui/Arrow";
+import { company, legalNav, nav, services, serviceHref, waLink } from "@/content/data";
+import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 export default function Footer() {
   const cols = [

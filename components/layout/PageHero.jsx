@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { company } from "@/lib/data";
-import { PillLink } from "./Arrow";
-import { PhoneIcon } from "./Icons";
+import { company } from "@/content/data";
+import { PillLink } from "@/components/ui/Arrow";
+import { PhoneIcon } from "@/components/ui/Icons";
 
 /*
   Top of every inner page: breadcrumb, big serif title, intro,

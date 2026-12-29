@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
-import { Arrow } from "./Arrow";
-import { PhoneIcon, PlusIcon, WhatsAppIcon } from "./Icons";
-import { company, nav, services, serviceHref, waLink } from "@/lib/data";
+import { Arrow } from "@/components/ui/Arrow";
+import { PhoneIcon, PlusIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { company, nav, services, serviceHref, waLink } from "@/content/data";
 
 const Chevron = ({ open }) => (
   <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}>

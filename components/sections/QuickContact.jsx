@@ -1,6 +1,6 @@
-import { company, waLink } from "@/lib/data";
-import { SmartLink, Arrow } from "./Arrow";
-import { PhoneIcon, WhatsAppIcon } from "./Icons";
+import { company, waLink } from "@/content/data";
+import { SmartLink, Arrow } from "@/components/ui/Arrow";
+import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 /* Slim bar under the hero for visitors who are ready to talk. */
 export default function QuickContact({ form = "/#contact" }) {

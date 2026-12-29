@@ -1,5 +1,5 @@
-import { steps } from "@/lib/data";
-import { PillLink } from "./Arrow";
+import { steps } from "@/content/data";
+import { PillLink } from "@/components/ui/Arrow";
 
 /* The four-step process as a row of cards. */
 export default function ProcessSteps({ title = <>A clear path from idea to <em>keys.</em></>, className = "bg-white", id, href = "/contact/#quote" }) {

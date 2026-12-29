@@ -1,4 +1,4 @@
-import { TextLink } from "./Arrow";
+import { TextLink } from "@/components/ui/Arrow";
 
 const links = [
   { label: "Our services", href: "/#services" },

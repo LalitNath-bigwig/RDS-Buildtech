@@ -5,3 +5,6 @@ out
 
 .playwright-mcp/
 /out/
+
+# Empty leftover file; the database is MongoDB
+/data/

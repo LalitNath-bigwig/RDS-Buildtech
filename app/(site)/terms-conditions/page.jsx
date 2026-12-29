@@ -1,5 +1,5 @@
-import LegalLayout from "@/components/LegalLayout";
-import { company } from "@/lib/data";
+import LegalLayout from "@/components/layout/LegalLayout";
+import { company } from "@/content/data";
 
 export const metadata = {
   title: "Terms & Conditions | RDS Buildtech",
