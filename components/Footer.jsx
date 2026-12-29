@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Logo from "./Logo";
+import { LogoMark } from "./Logo";
 import { SmartLink } from "./Arrow";
 import { company, legalNav, nav, services, serviceHref, waLink } from "@/lib/data";
 import { PhoneIcon, WhatsAppIcon } from "./Icons";
@@ -17,12 +17,12 @@ export default function Footer() {
         <div className="wrap">
           <div className="grid gap-10 border-b border-white/12 pb-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
             <div>
-              <Link href="/"><Logo light /></Link>
+              <Link href="/" aria-label="RDS Buildtech home" className="inline-block rounded-full"><LogoMark size={132} /></Link>
               <p className="mt-[18px] max-w-[300px] text-sm text-white/60">
                 Builders and contractors in Delhi since {company.since}. Construction, grey structure, interiors,
                 renovation and collaboration projects.
               </p>
-              <Link href="/contact/#quote" className="mt-6 btn bg-white text-ink hover:bg-accent-light">
+              <Link href="/contact/#quote" className="mt-6 btn bg-accent-light text-ink hover:bg-accent-pale">
                 Get a free quote
               </Link>
             </div>

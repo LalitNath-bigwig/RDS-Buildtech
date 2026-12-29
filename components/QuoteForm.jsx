@@ -50,7 +50,7 @@ export default function QuoteForm({ service: initial = "", popup = false, plain 
     const about = services.some((s) => s.title === sent.service) ? ` about ${sent.service.toLowerCase()}` : "";
     return (
       <div className={`${card} flex flex-col items-start justify-center`} style={{ minHeight: sent.height }}>
-        <span className="grid size-14 place-items-center rounded-full bg-steel-1 text-white"><CheckIcon size={24} /></span>
+        <span className="grid size-14 place-items-center rounded-full bg-ink text-accent-light"><CheckIcon size={24} /></span>
         <h2 ref={title} tabIndex={-1} id={popup ? "lead-title" : undefined} className="mt-5 max-w-full text-[28px] leading-tight wrap-anywhere outline-none">Thank you, {sent.name}</h2>
         <p className="mt-2 max-w-[40ch] text-[15px] leading-relaxed text-muted">
           We have your enquiry{about}. We will call you on <span className="font-medium wrap-anywhere text-ink">{sent.phone}</span> to discuss it.

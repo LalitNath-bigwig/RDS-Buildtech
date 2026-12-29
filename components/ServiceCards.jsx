@@ -4,7 +4,7 @@ import { Arrow } from "./Arrow";
 
 /*
   Service cards.
-  Default (home): the featured service (Collaboration) is a wide navy card,
+  Default (home): the featured service (Collaboration) is a wide black card,
   the other four sit below it, two to a row: photo beside the text on laptops,
   on top on smaller screens. Room for a full paragraph.
   compact: small photo-on-top cards, used for "other services".
@@ -25,7 +25,7 @@ export default function ServiceCards({ items, compact = false }) {
               </div>
               <div className="flex flex-1 items-end justify-between gap-3 px-2 pt-5 pb-2">
                 <h3 className="font-serif text-[24px] leading-none">{s.title}</h3>
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover:-rotate-45">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-accent-light transition-transform duration-500 group-hover:-rotate-45">
                   <Arrow size={14} />
                 </span>
               </div>
@@ -38,7 +38,7 @@ export default function ServiceCards({ items, compact = false }) {
           <article
             key={s.id}
             className={`group relative flex w-[84vw] shrink-0 snap-start flex-col rounded-[var(--radius-card)] p-2.5 sm:w-auto ${
-              wide ? "bg-steel-1 text-white sm:col-span-2 lg:grid lg:grid-cols-[1fr_1.15fr]" : "bg-white xl:grid xl:grid-cols-[0.72fr_1fr]"
+              wide ? "bg-panel text-white sm:col-span-2 lg:grid lg:grid-cols-[1fr_1.15fr]" : "bg-white xl:grid xl:grid-cols-[0.72fr_1fr]"
             }`}
             data-reveal
           >
@@ -51,7 +51,7 @@ export default function ServiceCards({ items, compact = false }) {
                   {/* The link covers the whole card */}
                   <Link href={serviceHref(s)} className="after:absolute after:inset-0 after:rounded-[var(--radius-card)]">{s.title}</Link>
                 </h3>
-                <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-500 group-hover:-rotate-45 ${wide ? "bg-white text-ink" : "bg-ink text-white"}`}>
+                <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-500 group-hover:-rotate-45 ${wide ? "bg-accent-light text-ink" : "bg-ink text-accent-light"}`}>
                   <Arrow size={14} />
                 </span>
               </div>

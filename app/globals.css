@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
-/* ============ Brand tokens (carried over from the original design) ============ */
+/* ============ Brand tokens: black and gold are sampled from the logo ============ */
 @theme {
   --container-8xl: 88rem;
   --color-bg: #f4f3f0;
   --color-sand: #ecebe7;
-  --color-ink: #111111;
+  --color-ink: #0f0e0b;
   --color-muted: #636363;
-  --color-line: rgb(17 17 17 / 0.1);
-  --color-steel-1: #22364f;
-  --color-steel-2: #5d7ea3;
-  --color-accent: #9a7650;
-  --color-accent-dark: #7d5d3c;
-  --color-accent-light: #d6b48c;
+  --color-line: rgb(15 14 11 / 0.1);
+  --color-panel: #1d1912; /* dark cards, one step up from ink */
+  --color-accent: #a37418;
+  --color-accent-dark: #7a5510;
+  --color-accent-light: #f0c86f; /* gold, on dark surfaces only */
+  --color-accent-pale: #f9de98;
   --color-wa: #14833f;
 
   --font-serif: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
@@ -51,8 +51,8 @@
   .pill-icon { @apply grid size-9 md:size-8 place-items-center rounded-full transition-transform duration-500; }
   .pill:hover .pill-icon { transform: rotate(-45deg); }
   .pill-dark { @apply bg-ink text-white hover:bg-accent-dark; }
-  .pill-dark .pill-icon { @apply bg-white text-ink; }
-  .pill-light { @apply bg-white text-ink hover:bg-[#ece7df]; }
+  .pill-dark .pill-icon { @apply bg-accent-light text-ink; }
+  .pill-light { @apply bg-accent-light text-ink hover:bg-accent-pale; }
   .pill-light .pill-icon { @apply bg-ink text-white; }
 
   .btn { @apply inline-flex h-11 w-fit items-center justify-center gap-2 rounded-full px-[18px] text-sm font-medium whitespace-nowrap transition md:h-10; }
@@ -77,9 +77,9 @@
 }
 
 /* ============ Home hero (see Hero.jsx) ============ */
-.hero-name { font-size: 14cqw; line-height: 1; letter-spacing: -0.035em; margin-left: -0.03em; }
+.hero-name { color: #b07d1a; font-size: 14cqw; line-height: 1; letter-spacing: -0.035em; margin-left: -0.03em; }
 @media (width < 40rem) { .hero-name { font-size: 13cqw; } }
-/* Below 1280px: photo along the bottom, fading up into the blue */
+/* Below 1280px: photo along the bottom, fading up into the white */
 .hero-photo {
   position: absolute; inset: auto -2px -2px; height: clamp(210px, 46cqw, 400px);
   mask-image: linear-gradient(180deg, transparent, #000 40%);
@@ -88,11 +88,21 @@
 @media (width >= 80rem) {
   .hero-photo {
     inset: 5.4cqw -4cqw auto auto; width: 60cqw; height: auto; aspect-ratio: 1400 / 1174;
-    mask-image: linear-gradient(90deg, transparent 2%, #000 23%), linear-gradient(180deg, transparent, #000 14%);
-    mask-composite: intersect;
+    mask-image: linear-gradient(90deg, transparent 1%, rgb(0 0 0 / 0.12) 7%, rgb(0 0 0 / 0.5) 15%, rgb(0 0 0 / 0.88) 23%, #000 29%);
     clip-path: inset(0 0 0 2px);
   }
-  .hero-name { font-size: 14.4cqw; }
+  /* The photo starts 5.4cqw down. Its top row of sky colours fills the gap, so
+     the sky reaches the top of the card. */
+  .hero-photo:not(.hero-roof) {
+    top: 0; aspect-ratio: auto; padding-top: 5.4cqw;
+    background: linear-gradient(90deg, #416ba7, #4d76b4, #5480bb, #618ac3, #668cc4, #6588c0);
+  }
+  .hero-photo:not(.hero-roof) img { height: auto; aspect-ratio: 1400 / 1174; }
+  /* Deep gold on the white, turning to the logo's bright gold over the sky */
+  .hero-name {
+    font-size: 14.4cqw; color: transparent; background-clip: text;
+    background-image: linear-gradient(90deg, #a87514, #b9851f 46%, #ffda74 70%, #ffda74);
+  }
   /* Outline of the timber block and the white wing beside it */
   .hero-roof { clip-path: polygon(23.8% 25.9%, 32.3% 15.3%, 62% 31.9%, 62.1% 36.2%, 68.6% 39.2%, 68.6% 60%, 23.8% 60%); }
 }

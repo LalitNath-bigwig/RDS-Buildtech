@@ -15,9 +15,9 @@ export default function CtaBand({
   return (
     <section className="py-[clamp(40px,5vw,72px)]">
       <div className="wrap">
-        <div className="relative flex min-h-[min(56vh,460px)] items-end overflow-hidden rounded-[36px] bg-[#222] text-white" data-reveal>
+        <div className="relative flex min-h-[min(56vh,460px)] items-end overflow-hidden rounded-[36px] bg-ink text-white" data-reveal>
           <img src={img} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,10,14,0.88),rgba(8,10,14,0.45)_70%,rgba(8,10,14,0.15))]" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(15,14,11,0.88),rgba(15,14,11,0.45)_70%,rgba(15,14,11,0.15))]" />
           <div className="relative z-10 max-w-[760px] p-[clamp(24px,5vw,72px)]">
             <Heading className="font-serif text-[clamp(30px,3.2vw,46px)] leading-[1.12] tracking-[-0.02em] text-balance">{title}</Heading>
             <p className="mt-5 max-w-[480px] text-[17px] text-white/85">{text}</p>

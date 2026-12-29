@@ -9,7 +9,9 @@ Keep these when adding or changing UI. Tokens live in `app/globals.css`.
 - Use the shared classes (`.pill`, `.btn-dark`, `.media`) instead of one-off radii.
 
 ## Colour
-bg `#f4f3f0` · sand `#ecebe7` · ink `#111` · muted `#636363` · accent `#9a7650` (large/decorative) · accent-dark `#7d5d3c` (small text, tags) · steel `#22364f` / `#5d7ea3` · WhatsApp `#14833f`.
+bg `#f4f3f0` · sand `#ecebe7` · ink `#0f0e0b` · panel `#1d1912` (dark cards) · muted `#636363` · accent `#a37418` (icons, focus ring) · accent-dark `#7a5510` (small text, tags) · accent-light `#f0c86f` / accent-pale `#f9de98` (gold on dark) · WhatsApp `#14833f`.
+Black and gold are sampled from the logo. **Bright gold goes on black only**; on light backgrounds use accent-dark. The main button is gold on dark surfaces and black on light ones.
+Small gold touches on light pages: the arrow circle in the black main button, the arrows on service cards, the star and the testimonial progress bar. Headings stay black.
 Dark buttons turn accent on hover. Use accent sparingly.
 
 ## Type
@@ -25,7 +27,7 @@ One height: 44px on phones, 40px from `md` up. Buttons fit their label and are n
 - Anchor offset: `scroll-padding-top: 84px` (floating navbar).
 
 ## Navbar
-Floating white pill, 60px tall, max 1408px wide. Logo left, links centre, phone + "Get a free quote" right. **Collaboration is the main service**: it is first in every services list and leads the Services mega menu as the large navy card; the other four sit beside it with a photo each. It has no separate link in the bar. Mobile: smaller pill with a round menu button.
+Floating white pill, 60px tall, max 1408px wide. Logo left (48px seal plus the name in the hero's serif), links centre, phone + "Get a free quote" right. **Collaboration is the main service**: it is first in every services list and leads the Services mega menu as the large black card; the other four sit beside it with a photo each. It has no separate link in the bar. Mobile: smaller pill with a round menu button.
 
 ## Motion
 Minimal: fade-up on scroll (`data-reveal`), hover colour changes. One moving strip only: the client logos on the home page (pauses on hover, still with reduced motion). No parallax or smooth-scroll libraries.
@@ -40,4 +42,4 @@ One primary action everywhere: **Get a free quote** (on the home page, **Fill th
 - `testimonials` came with the client's document, without names. Confirm they are from real clients before launch. Add names or stars only when a client gave them.
 
 ## Home hero
-Navy card with the house photo and an oversized "RDS Buildtech" passing behind the roof (from 1280px up; flat above the text below that). The house is cut out with `.hero-roof`; changing the photo means redrawing that clip-path. The name is the one oversized piece of type on the page; the heading limits above still apply everywhere else.
+White card with black text, the name in gold (deep on white, bright over the sky), and the house photo (blue sky up to the top edge, fading into the white on the left), and an oversized "RDS Buildtech" passing behind the roof (from 1280px up; flat above the text below that). The house is cut out with `.hero-roof`; changing the photo means redrawing that clip-path. The name is the one oversized piece of type on the page; the heading limits above still apply everywhere else.

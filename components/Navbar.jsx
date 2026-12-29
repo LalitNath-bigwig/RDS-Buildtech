@@ -69,7 +69,7 @@ export default function Navbar() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 pt-3">
         <div
-          className={`wrap relative flex h-[60px] items-center justify-between gap-6 rounded-full border bg-white py-0 pr-2.5 pl-5 transition-shadow duration-300 max-sm:mx-3 max-sm:w-auto max-sm:px-2 max-sm:pl-4 ${
+          className={`wrap relative flex h-[60px] items-center justify-between gap-6 rounded-full border bg-white py-0 pr-2.5 pl-1.5 transition-shadow duration-300 max-sm:mx-3 max-sm:w-auto max-sm:px-2 max-sm:pl-1.5 ${
             scrolled && !open ? "border-line shadow-[0_8px_30px_rgba(0,0,0,0.08)]" : "border-line/60"
           }`}
           style={{ maxWidth: "min(1408px, calc(100% - 24px))" }}
@@ -105,7 +105,7 @@ export default function Navbar() {
                     <div className="rounded-[28px] border border-line bg-white p-4 shadow-[0_24px_60px_rgba(0,0,0,0.14)]">
                       <div className="grid grid-cols-[1.05fr_1.6fr] gap-4">
                         {/* Collaboration leads the menu */}
-                        <Link href={serviceHref(lead)} onClick={close} aria-current={pathname === serviceHref(lead) ? "page" : undefined} className="group flex flex-col rounded-[22px] bg-steel-1 p-2.5 text-white">
+                        <Link href={serviceHref(lead)} onClick={close} aria-current={pathname === serviceHref(lead) ? "page" : undefined} className="group flex flex-col rounded-[22px] bg-panel p-2.5 text-white">
                           <span className="relative block min-h-[150px] flex-1 overflow-hidden rounded-[14px]">
                             <img src={lead.sideImg} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
                           </span>
@@ -162,7 +162,7 @@ export default function Navbar() {
           <button
             ref={menuBtn}
             type="button"
-            className="relative grid size-11 place-items-center rounded-full bg-ink lg:hidden"
+            className="relative grid size-11 shrink-0 place-items-center rounded-full bg-ink lg:hidden"
             onClick={() => setOpen(!open)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
@@ -189,12 +189,12 @@ export default function Navbar() {
                 </summary>
                 <ul className="pb-4">
                   <li>
-                    <Link href={serviceHref(lead)} onClick={close} className="my-2 flex items-center justify-between gap-4 rounded-[22px] bg-steel-1 px-5 py-4">
+                    <Link href={serviceHref(lead)} onClick={close} className="my-2 flex items-center justify-between gap-4 rounded-[22px] bg-panel px-5 py-4">
                       <span>
                         <span className="block font-serif text-[26px] leading-tight">{lead.title}</span>
                         <span className="mt-1 block text-[15px] leading-snug text-white/90">{leadLine}</span>
                       </span>
-                      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-ink"><Arrow size={14} /></span>
+                      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-light text-ink"><Arrow size={14} /></span>
                     </Link>
                   </li>
                   {others.map((s) => <li key={s.id}><Link href={serviceHref(s)} onClick={close} className="block py-2.5 text-[17px] text-white/85">{s.title}</Link></li>)}

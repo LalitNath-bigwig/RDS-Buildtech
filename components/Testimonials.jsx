@@ -73,7 +73,7 @@ export default function Testimonials({ id }) {
               <div className="mt-4 -ml-3 flex items-center gap-1">
                 <button type="button" aria-label="Previous reviews" disabled={bar.pos <= 0.01} onClick={() => go(-1)} className={arrow}><ArrowIcon back /></button>
                 <span aria-hidden="true" className="relative h-0.5 w-20 bg-ink/15">
-                  <span className="absolute inset-y-0 bg-ink" style={{ width: `${bar.size * 100}%`, left: `${bar.pos * (1 - bar.size) * 100}%` }} />
+                  <span className="absolute inset-y-0 bg-accent" style={{ width: `${bar.size * 100}%`, left: `${bar.pos * (1 - bar.size) * 100}%` }} />
                 </span>
                 <button type="button" aria-label="Next reviews" disabled={bar.pos >= 0.99} onClick={() => go(1)} className={arrow}><ArrowIcon /></button>
               </div>
@@ -91,7 +91,7 @@ export default function Testimonials({ id }) {
                   <div className="flex items-start justify-between">
                     <span className="relative block pt-2 pl-4">
                       <QuoteMark className="h-[52px] w-auto text-sand" />
-                      <QuoteMark className="absolute top-0 left-0 h-5 w-auto text-steel-1" />
+                      <QuoteMark className="absolute top-0 left-0 h-5 w-auto text-accent" />
                     </span>
                     {t.stars > 0 && <Stars count={t.stars} />}
                   </div>

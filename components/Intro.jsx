@@ -15,7 +15,7 @@ export default function Intro() {
       </div>
 
       <div className="relative z-10 mx-auto flex max-w-[640px] flex-col sm:max-w-[min(640px,50vw)] items-center px-5 text-center" data-reveal>
-        <span className="mb-4 text-[28px] text-accent-dark" aria-hidden="true">✦</span>
+        <span className="mb-4 text-[28px] text-accent" aria-hidden="true">✦</span>
         <h2 className="text-[clamp(30px,3.2vw,46px)] leading-[1.12]">
           {heroCta[0]} <em className="block">{heroCta[1]}</em>
         </h2>
