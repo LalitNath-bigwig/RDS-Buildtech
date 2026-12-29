@@ -24,3 +24,18 @@ export async function PATCH(request, { params }) {
     return NextResponse.json({ error: "The database cannot be reached." }, { status: 500 });
   }
 }
+
+// Admin only: proxy.js checks the login. A lead that is already gone counts as deleted.
+export async function DELETE(request, { params }) {
+  try {
+    const { id } = await params;
+    if (!isValidObjectId(id)) return NextResponse.json({ error: "Lead not found." }, { status: 404 });
+
+    await connectDB();
+    await Lead.findByIdAndDelete(id);
+    return NextResponse.json({ ok: true });
+  } catch (e) {
+    console.error(e);
+    return NextResponse.json({ error: "The database cannot be reached." }, { status: 500 });
+  }
+}

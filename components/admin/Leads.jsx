@@ -4,11 +4,12 @@ import { useRef, useState } from "react";
 import { services } from "@/content/data";
 import { EyeIcon } from "@/components/ui/Icons";
 import { useLeads } from "./AdminShell";
+import DeleteLead from "./DeleteLead";
 import LeadDetails, { Status, field } from "./LeadDetails";
 import Stats from "./Stats";
 import { statuses } from "@/lib/lead-options";
 
-const columns = "xl:grid-cols-[1.4fr_1fr_1.1fr_0.9fr_108px_40px]";
+const columns = "xl:grid-cols-[1.4fr_1fr_1.1fr_0.9fr_108px_88px]";
 
 const PER_PAGE = 10;
 
@@ -19,6 +20,7 @@ export default function Leads() {
   const [search, setSearch] = useState("");
   const [service, setService] = useState("");
   const [openId, setOpenId] = useState(null);
+  const openLead = leads.find((l) => l.id === openId); // none once it is deleted
   const [page, setPage] = useState(1);
   const [refreshing, setRefreshing] = useState(false);
   const top = useRef(null);
@@ -85,7 +87,10 @@ export default function Leads() {
               <Cell label="Property">{[l.location, l.plotSize].filter(Boolean).join(", ")}</Cell>
               <Cell label="Received">{l.received}</Cell>
               <Status lead={l} />
-              <button type="button" onClick={() => setOpenId(l.id)} aria-label={`View ${l.name}`} title="View details" className="btn btn-line sm:w-11 sm:px-0 md:w-10 max-sm:w-full"><EyeIcon /><span className="sm:hidden">View</span></button>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => setOpenId(l.id)} aria-label={`View ${l.name}`} title="View details" className="btn btn-line sm:w-11 sm:px-0 md:w-10 max-sm:flex-1"><EyeIcon /><span className="sm:hidden">View</span></button>
+                <DeleteLead lead={l} className="w-11 px-0! md:w-10" />
+              </div>
             </li>
           ))}
         </ul>
@@ -107,7 +112,7 @@ export default function Leads() {
           </nav>
         )}
       </section>
-      {openId && <LeadDetails lead={leads.find((l) => l.id === openId)} onClose={() => setOpenId(null)} />}
+      {openLead && <LeadDetails lead={openLead} onClose={() => setOpenId(null)} />}
     </>
   );
 }

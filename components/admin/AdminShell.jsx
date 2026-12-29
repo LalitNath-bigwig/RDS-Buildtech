@@ -5,7 +5,7 @@ import ProfileMenu from "./ProfileMenu";
 import Sidebar, { sections, useAdminPath } from "./Sidebar";
 
 const LeadsContext = createContext(null);
-/** { leads, refresh(), update(id, status), error }, shared by the admin pages. */
+/** { leads, refresh(), update(id, status), remove(id), error }, shared by the admin pages. */
 export const useLeads = () => useContext(LeadsContext);
 
 /* Sidebar, top bar with the page title and profile menu, and the page itself. */
@@ -15,7 +15,7 @@ export default function AdminShell({ username, initialLeads, children }) {
   const [leads, setLeads] = useState(initialLeads || []);
   const [offline, setOffline] = useState(!initialLeads);
   const [error, setError] = useState("");
-  const saving = useRef(0); // status changes still on their way
+  const saving = useRef(0); // changes still on their way
 
   // Returns the response, or null when it failed. Signed out: go to the login.
   const call = async (url, options) => {
@@ -62,10 +62,20 @@ export default function AdminShell({ username, initialLeads, children }) {
       setError("The status was not saved. Check your connection and try again.");
     }
   };
+
+  // Returns true once the lead is deleted.
+  const remove = async (id) => {
+    saving.current++;
+    const ok = await call(`/api/leads/${id}/`, { method: "DELETE" });
+    saving.current--;
+    if (ok) setLeads((all) => all.filter((l) => l.id !== id));
+    return Boolean(ok);
+  };
+
   const title = sections.find((s) => s.href === path)?.label || "Admin";
 
   return (
-    <LeadsContext value={{ leads, refresh, update, error }}>
+    <LeadsContext value={{ leads, refresh, update, remove, error }}>
       <div className="min-h-dvh lg:pl-[256px]">
         <aside className="fixed inset-y-0 left-0 w-[256px] max-lg:hidden"><Sidebar /></aside>
         <dialog

@@ -14,6 +14,7 @@ const cardTitle = "font-sans text-[16px] font-semibold tracking-normal";
 export default function Dashboard() {
   const { leads } = useLeads();
   const [openId, setOpenId] = useState(null);
+  const openLead = leads.find((l) => l.id === openId); // none once it is deleted
 
   const unsure = leads.filter((l) => l.service === "Not sure yet").length;
   const byService = [...services.map((s) => [s.title, leads.filter((l) => l.service === s.title).length]), ...(unsure ? [["Not sure yet", unsure]] : [])];
@@ -57,7 +58,7 @@ export default function Dashboard() {
         </section>
       </div>
 
-      {openId && <LeadDetails lead={leads.find((l) => l.id === openId)} onClose={() => setOpenId(null)} />}
+      {openLead && <LeadDetails lead={openLead} onClose={() => setOpenId(null)} />}
     </>
   );
 }

@@ -8,3 +8,6 @@ out
 
 # Empty leftover file; the database is MongoDB
 /data/
+
+# Internal documents
+/docs/

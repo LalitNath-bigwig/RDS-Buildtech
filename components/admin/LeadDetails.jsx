@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { useLeads } from "./AdminShell";
+import DeleteLead from "./DeleteLead";
 import { statuses } from "@/lib/lead-options";
 
 /* Number for a WhatsApp link: 10-digit numbers are taken as Indian. */
@@ -34,7 +35,7 @@ export default function LeadDetails({ lead, onClose }) {
     <dialog
       ref={ref}
       aria-labelledby="lead-name"
-      onClose={onClose}
+      onClose={(e) => { if (e.target === ref.current) onClose(); }} // not when the delete box inside closes
       onClick={(e) => { if (e.target === ref.current) ref.current.close(); }}
       className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[min(440px,100vw)] max-w-none bg-white text-ink backdrop:bg-ink/60"
     >
@@ -59,9 +60,10 @@ export default function LeadDetails({ lead, onClose }) {
           ))}
         </dl>
         <div className="mt-auto pt-6">
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <a href={`tel:${lead.phone.replace(/[^\d+]/g, "")}`} className="btn btn-dark"><PhoneIcon size={16} /> Call</a>
             <a href={`https://wa.me/${waNumber(lead.phone)}`} target="_blank" rel="noopener" className="btn btn-wa"><WhatsAppIcon size={16} /> WhatsApp</a>
+            <DeleteLead lead={lead}>Delete</DeleteLead>
           </div>
         </div>
       </div>
