@@ -1,25 +1,7 @@
 // SEO text and the one section that is unique to each service page.
+// Construction is not here: its page follows the client's document (construction.js).
 // The guidance here is general; the exact scope is always agreed in the written estimate.
 export const serviceExtras = {
-  construction: {
-    h1: <>House and building <em>construction</em> in Delhi</>,
-    seoTitle: "House Construction in Delhi | RDS Buildtech",
-    description: "House, builder floor and commercial construction in Delhi, turnkey or to your architect’s drawings. Written estimate after a site visit.",
-    guide: "compare-construction-quotes",
-    unique: {
-      label: "Ways to build",
-      title: <>Three ways to run <em>your project.</em></>,
-      text: "The main difference is who arranges what. This is how the work is usually split; your estimate sets out the exact scope.",
-      head: ["", "Turnkey", "Your architect’s drawings", "Labour only"],
-      rows: [
-        ["Drawings and design", "Builder arranges", "Your architect", "You arrange"],
-        ["Materials", "Builder buys to an agreed list", "Agreed in the estimate", "You buy"],
-        ["Labour and supervision", "Builder", "Builder", "Builder supplies labour"],
-        ["Finishing and interiors", "Included as agreed", "Optional", "Usually separate"],
-        ["Suits you if", "You want one contract", "Your design is ready", "You can manage the site"],
-      ],
-    },
-  },
   "interior-design": {
     h1: <>Interior design for Delhi <em>homes and offices</em></>,
     seoTitle: "Interior Design in Delhi for Homes & Offices | RDS Buildtech",

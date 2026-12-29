@@ -1,10 +1,11 @@
 import QuoteForm from "@/components/forms/QuoteForm";
 import { company, steps, waLink } from "@/content/data";
-import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { WhatsAppIcon } from "@/components/ui/Icons";
 
 /* Closing section beside the enquiry form: what happens next, or on the home
-   page (which passes `text`) a paragraph, two buttons and a photo. */
-export default function EnquirySection({ id = "quote", service = "", title = <>Tell us what <em>you’re planning.</em></>, text }) {
+   and construction pages (which pass `text`) a paragraph, WhatsApp and a photo.
+   `formLabel` adds a button that opens the enquiry popup. */
+export default function EnquirySection({ id = "quote", service = "", title = <>Tell us what <em>you’re planning.</em></>, text, formLabel }) {
   if (text) {
     return (
       <section id={id} className="bg-sand py-[clamp(52px,6vw,88px)]">
@@ -14,13 +15,13 @@ export default function EnquirySection({ id = "quote", service = "", title = <>T
             <p className="mt-5 max-w-[560px] text-[17px] text-muted">{text}</p>
             <div className="mt-7 flex flex-wrap gap-2.5">
               <a href={waLink()} target="_blank" rel="noopener" className="btn btn-wa"><WhatsAppIcon size={16} /> Chat on WhatsApp</a>
-              <a href={company.phoneHref} className="btn btn-line"><PhoneIcon size={16} /> Call Now</a>
+              {formLabel && <a href={`#${id}`} className="btn btn-line">{formLabel}</a>}
             </div>
             <div className="media mt-8 min-h-[140px] flex-1 max-lg:hidden">
               <img src="/images/collab.jpg" alt="" loading="lazy" className="absolute inset-0" />
             </div>
           </div>
-          <div data-reveal><QuoteForm plain /></div>
+          <div data-reveal><QuoteForm plain service={service} /></div>
         </div>
       </section>
     );

@@ -10,8 +10,8 @@ import BlogTeaser from "@/components/sections/BlogTeaser";
 import { FaqSection } from "@/components/sections/FaqList";
 import EnquirySection from "@/components/sections/EnquirySection";
 import { TextLink } from "@/components/ui/Arrow";
-import { services } from "@/content/data";
-import { meta, expertise, projectsCta, clientsCopy, faq, start } from "@/content/home";
+import { services, testimonials } from "@/content/data";
+import { meta, expertise, projectsCta, clientsCopy, testimonialsCopy, faq, start } from "@/content/home";
 
 export const metadata = meta;
 
@@ -48,10 +48,10 @@ export default function Home() {
       />
       <AboutSplit id="about" />
       <Clients id="clients" title={heading(clientsCopy.title)} text={clientsCopy.text} />
-      <Testimonials id="testimonials" />
+      <Testimonials id="testimonials" title={heading(testimonialsCopy.title)} text={testimonialsCopy.text} items={testimonials} />
       <BlogTeaser id="blog" />
       <FaqSection image="/images/office.jpg" id="faq" items={faq.items} title={heading(faq.title)} text="" className="bg-white" more />
-      <EnquirySection id="contact" title={heading(start.title)} text={start.text} />
+      <EnquirySection id="contact" title={heading(start.title)} text={start.text} formLabel="Fill the Enquiry Form" />
     </>
   );
 }

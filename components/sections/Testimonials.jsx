@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { testimonials } from "@/content/data";
-import { testimonialsCopy } from "@/content/home";
 
 function ArrowIcon({ back }) {
   return (
@@ -37,9 +35,10 @@ function Stars({ count }) {
 /*
   Client reviews: intro and arrows on the left, quote cards sliding off the
   right edge. Each card ends with the type of work, or the client's name and
-  details once those are added in content/data.js.
+  details once those are added in the content file. Without `text` the cards
+  take the full width, with the arrows under them.
 */
-export default function Testimonials({ id }) {
+export default function Testimonials({ id, title, text, items }) {
   const rail = useRef(null);
   const [bar, setBar] = useState({ size: 1, pos: 0 });
 
@@ -61,31 +60,33 @@ export default function Testimonials({ id }) {
   };
   const arrow = "grid size-11 place-items-center rounded-full transition-colors hover:text-accent-dark disabled:cursor-default disabled:text-ink/30";
 
+  const arrows = bar.size < 1 && (
+    <div className="-ml-3 flex items-center gap-1">
+      <button type="button" aria-label="Previous reviews" disabled={bar.pos <= 0.01} onClick={() => go(-1)} className={arrow}><ArrowIcon back /></button>
+      <span aria-hidden="true" className="relative h-0.5 w-20 bg-ink/15">
+        <span className="absolute inset-y-0 bg-accent" style={{ width: `${bar.size * 100}%`, left: `${bar.pos * (1 - bar.size) * 100}%` }} />
+      </span>
+      <button type="button" aria-label="Next reviews" disabled={bar.pos >= 0.99} onClick={() => go(1)} className={arrow}><ArrowIcon /></button>
+    </div>
+  );
+
   return (
     <section id={id} className="overflow-x-clip bg-sand py-[clamp(44px,4.5vw,68px)]">
       <div className="wrap">
-        <h2 className="h2 text-center" data-reveal>{testimonialsCopy.title[0]} <em>{testimonialsCopy.title[1]}</em></h2>
+        <h2 className="h2 text-center" data-reveal>{title}</h2>
 
-        <div className="mt-[clamp(28px,3vw,42px)] grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12" data-reveal>
-          <div>
-            <p className="font-serif text-[clamp(19px,1.5vw,22px)] leading-[1.45]">{testimonialsCopy.text}</p>
-            {bar.size < 1 && (
-              <div className="mt-4 -ml-3 flex items-center gap-1">
-                <button type="button" aria-label="Previous reviews" disabled={bar.pos <= 0.01} onClick={() => go(-1)} className={arrow}><ArrowIcon back /></button>
-                <span aria-hidden="true" className="relative h-0.5 w-20 bg-ink/15">
-                  <span className="absolute inset-y-0 bg-accent" style={{ width: `${bar.size * 100}%`, left: `${bar.pos * (1 - bar.size) * 100}%` }} />
-                </span>
-                <button type="button" aria-label="Next reviews" disabled={bar.pos >= 0.99} onClick={() => go(1)} className={arrow}><ArrowIcon /></button>
-              </div>
-            )}
-          </div>
+        <div className={`mt-[clamp(28px,3vw,42px)] grid grid-cols-[minmax(0,1fr)] gap-6 ${text ? "lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12" : ""}`} data-reveal>
+          {text && <div>
+            <p className="mb-4 font-serif text-[clamp(19px,1.5vw,22px)] leading-[1.45]">{text}</p>
+            {arrows}
+          </div>}
 
           {/* --edge: distance from the content to the screen edge */}
           <ul
             ref={rail}
             className="rail flex snap-x snap-mandatory gap-5 overflow-x-auto [--edge:max(clamp(18px,4vw,48px),calc((100vw-88rem)/2+48px))] -mr-(--edge) pr-(--edge) max-lg:-ml-(--edge) max-lg:scroll-pl-(--edge) max-lg:pl-(--edge) motion-safe:scroll-smooth"
           >
-            {testimonials.map((t, i) => (
+            {items.map((t, i) => (
               <li key={i} className="flex w-[min(80vw,350px)] shrink-0 snap-start">
                 <figure className="flex min-h-[260px] w-full flex-col rounded-[var(--radius-card)] bg-white p-6">
                   <div className="flex items-start justify-between">
@@ -104,6 +105,7 @@ export default function Testimonials({ id }) {
               </li>
             ))}
           </ul>
+          {!text && arrows}
         </div>
       </div>
     </section>

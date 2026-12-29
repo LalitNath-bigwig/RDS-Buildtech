@@ -5,7 +5,7 @@
 export const meta = {
   title: "Real Estate Construction Company in Delhi | RDS Buildtech",
   description:
-    "RDS Buildtech is a builders & construction company in Delhi for home construction, interiors, renovation, and grey structure. Request a site visit.",
+    "RDS Buildtech is a construction company in Delhi NCR for home construction, interiors, renovation, and grey structure. Request a site visit.",
   keywords:
     "real estate construction company in Delhi, builders & construction company in Delhi, contractors and builders, construction company in Delhi, house construction in Delhi, builder floor construction, grey structure construction, builder collaboration in Delhi, renovation services in Delhi, interior designers in Delhi, RDS Buildtech",
 };
@@ -13,49 +13,49 @@ export const meta = {
 export const hero = {
   eyebrow: "Real Estate Construction Company in Delhi",
   title: ["RDS Buildtech: Construction, Interiors and Renovation", "Under One Roof"],
-  text: "As a Real Estate Construction Company in Delhi, we offer construction, interior design, renovation, grey structure, and collaboration services for homes and commercial spaces, with one accountable team from first drawing to handover. Comparing contractors and builders? Talk to us about your plot, budget, and timeline.",
+  text: "As a Real Estate Construction Company in Delhi, we offer construction, interior design, renovation, grey structure and collaboration services for homes and commercial spaces. Choosing a construction company in Delhi NCR is a big decision, so we give you one accountable team from the first drawing to handover. Talk to us about your plot, budget, and timeline.",
 };
 
-export const heroCta = ["Planning to build or renovate?", "Talk to our team today."];
+export const heroCta = ["Planning to build or renovate?", "Talk to our construction company in Delhi today."];
 
 export const expertise = {
   title: ["Our", "Expertise"],
-  text: "As a builders & construction company in Delhi, we work with plot owners, families, investors and businesses. You can hire us for a single stage of work or hand us the entire project.",
+  text: "As a construction company in Delhi NCR, we work with plot owners, families, investors, and businesses. You can hire us for a single stage of work or hand us the entire project.",
   // Keyed by service id; the order on the page comes from `services` in data.js.
   services: {
     construction:
-      "We build independent houses, builder floors and commercial buildings from the ground up. The work covers planning, excavation, foundation, structure, services and finishing. You receive a defined scope and a stage wise schedule before work begins, so you know what happens next and when payments fall due. Good contractors and builders make these stages clear from the start.",
+      "We build independent houses, builder floors and commercial buildings from the ground up. The work covers planning, excavation, foundation, structure, services and finishing. Before work begins, our construction company in Delhi gives you a defined scope and a stage-wise schedule, so you know what happens next and when payments fall due.",
     "interior-design":
-      "Good interiors make daily life easier. We plan layouts, modular kitchens, wardrobes, ceilings, lighting and finishes around the way you actually live or work. You review the design and material choices before execution starts, which helps avoid costly changes later. Ask contractors and builders how interior work will be coordinated with civil work.",
+      "Good interiors make daily life easier. We plan layouts, modular kitchens, wardrobes, ceilings, lighting, and finishes around the way you actually live or work. You review the design and material choices before execution starts, which helps avoid costly changes later. Hiring one construction company in Delhi for civil and interior work also keeps coordination simple.",
     renovation:
-      "An older property can feel new again without being rebuilt. We upgrade kitchens, bathrooms, flooring, facades, plumbing and wiring, and we check for seepage and structural concerns first. Fixing the cause of a problem matters more than covering it with fresh paint. Experienced contractors and builders inspect the property before suggesting changes.",
+      "An older property can feel new again without being rebuilt. We upgrade kitchens, bathrooms, flooring, facades, plumbing and wiring, and we check for seepage and structural concerns first. Fixing the cause of a problem matters more than covering it with fresh paint. A careful construction company in Delhi NCR inspects the property before suggesting changes.",
     "grey-structure":
-      "The grey structure is the backbone of your building. It includes the foundation, columns, beams, slabs, brickwork and basic concealed services. We follow approved drawings, check reinforcement before every pour and give curing the time it needs. This is the stage where contractors and builders must pay close attention.",
+      "The grey structure is the backbone of your building. It includes the foundation, columns, beams, slabs, brickwork, and basic concealed services. We follow approved drawings, check reinforcement before every pour, and give curing the time it needs. Any Real Estate Construction Company in Delhi should pay close attention to this stage.",
     collaboration:
-      "Do you own an old house or a vacant plot? Under a collaboration arrangement, the owner contributes the land and the builder funds and completes the construction. Floors, ownership shares and any cash component are agreed in writing. We discuss the terms openly so you can review them with your legal advisor before you decide. Compare contractors and builders carefully before entering any collaboration.",
+      "Do you own an old house or a vacant plot? Under a collaboration arrangement, the owner contributes the land and the builder funds and completes the construction. Floors, ownership shares, and any cash component are agreed in writing. As your construction company in Delhi, we discuss the terms openly so you can review them with your legal advisor before you decide.",
   },
 };
 
 export const projectsCopy = {
   title: ["Our", "Projects"],
-  text: "Every site has its own challenges, from narrow access lanes to tight parking layouts. Take a look at how we have approached them. Each project reflects how we work as a builders & construction company in Delhi. Seeing real sites is a useful way to judge contractors and builders.",
+  text: "Every site has its own challenges, from narrow access lanes to tight parking layouts. Take a look at how we have approached them. Each project reflects how we work as a construction company in Delhi NCR, and seeing real sites is a useful way to judge our workmanship.",
 };
 
 export const projectsCta = {
   title: ["Like What You See?", "Let Us Discuss Your Plot"],
-  text: "Share your location, plot size and requirement. We will help you understand the next steps.",
+  text: "Share your location, plot size and requirements. We will help you understand the next steps.",
 };
 
 export const about = {
   title: ["About", "RDS Buildtech"],
   text: [
-    "RDS Buildtech is a builders & construction company in Delhi. We believe a good project depends on honest planning, sound workmanship and regular communication.",
-    "Before we quote, we study your plot, understand how you plan to use the space and explain what your budget can achieve. Material specifications are written into the proposal, so you can compare contractors and builders on equal terms. During construction, you get regular progress updates, and at handover we walk through the property with you.",
+    "RDS Buildtech is a Real Estate Construction Company in Delhi. We believe a good project depends on honest planning, sound workmanship and regular communication.",
+    "Before we quote, we study your plot, understand how you plan to use the space and explain what your budget can achieve. Material specifications are written into the proposal, so you can compare our offer with any other construction company in Delhi on equal terms. During construction, you get regular progress updates, and at handover we walk through the property with you.",
   ],
-  whyTitle: "Why clients choose us",
+  whyTitle: "Why Clients Choose Our Construction Company in Delhi NCR",
   why: [
     { title: "One point of contact:", text: "Design, construction and finishing are coordinated by a single team, which saves you from chasing several vendors." },
-    { title: "Written scope and specifications:", text: "You know what is included, what is not and which materials will be used." },
+    { title: "Written scope and specifications:", text: "You know what is included, what is not, and which materials will be used." },
     { title: "Stage-wise quality checks:", text: "Key work such as reinforcement, waterproofing and concealed services is inspected before it is covered." },
     { title: "Clear communication:", text: "Progress, changes and their cost impact are discussed with you before work moves ahead." },
   ],

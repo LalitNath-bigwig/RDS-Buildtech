@@ -78,38 +78,12 @@ export const services = [
   },
   {
     id: "construction",
-    title: "Construction",
+    title: "Construction", // its page copy is in construction.js
     short: "Houses, builder floors and commercial buildings, from foundation to handover.",
     lede: "Complete building work, from foundation to handover.",
-    text: "Houses, builder floors and commercial buildings, built by our own site team. We handle drawings, materials, labour and supervision, so you deal with one company for the whole job.",
-    tags: ["Residential houses", "Builder floors", "Commercial buildings", "Turnkey projects"],
     img: "/images/construction.jpg",
     sideImg: "/images/house.jpg",
     alt: "Construction workers fixing steel reinforcement on site",
-    cta: "Get a construction quote",
-    intro: [
-      "We take on residential and commercial construction across Delhi, from an empty plot to a finished building. Our site team handles the civil work, coordinates every trade and keeps you updated at each stage.",
-      "Hand us the complete project on a turnkey basis, or bring your architect’s drawings and have us build them.",
-    ],
-    included: [
-      { t: "Independent houses", d: "Family homes built to your plan, from foundation to finishing." },
-      { t: "Builder floors", d: "Multi-floor residential buildings planned as comfortable, separate units." },
-      { t: "Commercial buildings", d: "Shops, offices and mixed-use buildings made for daily use." },
-      { t: "Turnkey projects", d: "One contract covering structure, services, finishing and handover." },
-      { t: "Civil & structural work", d: "Foundations, RCC frame, masonry and plaster, built to drawing." },
-      { t: "Site supervision", d: "An experienced supervisor checking quality as the work progresses." },
-    ],
-    forYou: [
-      "You own a plot and want to build a home or builder floor",
-      "You are rebuilding an old house from the ground up",
-      "You need a commercial building on a clear timeline",
-      "You want one company responsible for the whole job",
-    ],
-    faqs: [
-      { q: "Do you work with my own architect’s drawings?", a: "Yes. We can build to your architect’s drawings, or help arrange the design if you need it." },
-      { q: "Can I see the estimate before deciding?", a: "Yes. After a site visit we share a written estimate with the scope, materials and timeline before any work starts." },
-      { q: "Do you handle the finishing as well?", a: "We can. Many clients have us take the building from foundation through finishing and interiors, so one team handles the whole job." },
-    ],
   },
   {
     id: "interior-design",

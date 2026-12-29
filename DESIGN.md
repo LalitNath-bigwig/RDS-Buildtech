@@ -38,6 +38,7 @@ One primary action everywhere: **Get a free quote** (on the home page, **Fill th
 ## Content that must stay honest
 - `samplesOnly` in `content/data.js` shows the "representative images" note. Set it to false only when real RDS project photos are in.
 - **Home page copy** is in `content/home.js`, word for word from the client's document. Fit the design to it; do not reword it.
+- **Construction page copy** is in `content/construction.js`, also word for word from the client's document. The figures under “Why choose our construction services” are sample numbers (except the years); replace them with real ones before launch.
 - `clients` stays empty until there are real ones with permission; until then the home page shows made-up marks labelled "Sample logo". Never use a real company's logo unless it is a client.
 - `testimonials` came with the client's document, without names. Confirm they are from real clients before launch. Add names or stars only when a client gave them.
 
