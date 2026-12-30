@@ -10,6 +10,7 @@ export default function CtaBand({
   img = "/images/villa.jpg",
   quoteLabel = "Get a free quote",
   waLabel = "WhatsApp us",
+  waText,
   as: Heading = "h2",
 }) {
   return (
@@ -23,7 +24,7 @@ export default function CtaBand({
             <p className="mt-5 max-w-[480px] text-[17px] text-white/85">{text}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <PillLink href={quote} variant="light">{quoteLabel}</PillLink>
-              <a href={waLink()} target="_blank" rel="noopener" className="btn btn-wa">
+              <a href={waLink(waText)} target="_blank" rel="noopener" className="btn btn-wa">
                 <WhatsAppIcon size={16} /> {waLabel}
               </a>
             </div>

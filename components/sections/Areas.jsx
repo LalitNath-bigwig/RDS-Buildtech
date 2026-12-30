@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 /* The cities we work in, one photo panel each, linked to `href`. With a mouse, the panel under the
    pointer opens wider (the first is open to begin with). On phones they stack.
    Photo credits are on the Terms page. */
@@ -12,11 +14,11 @@ export default function Areas({ title, items }) {
               key={c.name}
               className="relative min-w-0 basis-0 overflow-hidden rounded-[var(--radius-card)] bg-ink duration-500 ease-out max-md:h-[210px] max-md:shrink-0 max-md:basis-auto md:grow md:first:grow-[1.7] md:group-hover:not-hover:grow! md:hover:grow-[1.7] motion-safe:transition-[flex-grow]"
             >
-              <a href={c.href} className="absolute inset-0 rounded-[inherit] -outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent-light">
+              <Link href={c.href} className="absolute inset-0 rounded-[inherit] -outline-offset-4 focus-visible:outline-3 focus-visible:outline-accent-light">
                 <img src={c.img} alt={c.alt} loading="lazy" className="absolute inset-0 size-full object-cover" style={{ objectPosition: c.focus }} />
                 <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(15,14,11,0.85),rgba(15,14,11,0.1)_60%)]" />
                 <h3 className="absolute bottom-5 left-6 font-serif text-[38px] leading-none text-white md:bottom-7 md:left-7 md:text-[clamp(30px,4.4vw,68px)]">{c.name}</h3>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

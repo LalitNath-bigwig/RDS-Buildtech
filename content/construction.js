@@ -65,11 +65,10 @@ export const projectsTitle = "Projects";
 
 export const areas = {
   title: ["Areas", "we serve"],
-  // Replace each "#" with the city page address once those pages exist.
   items: [
-    { name: "Delhi", href: "#", img: "/images/area-delhi.jpg", alt: "Humayun’s Tomb in Delhi", focus: "50% 50%" },
-    { name: "Noida", href: "#", img: "/images/area-noida.jpg", alt: "Lit buildings in Noida at night", focus: "30% 50%" },
-    { name: "Gurgaon", href: "#", img: "/images/area-gurgaon.jpg", alt: "Glass office towers in Gurgaon", focus: "50% 50%" },
+    { name: "Delhi", href: "/", img: "/images/area-delhi.jpg", alt: "Humayun’s Tomb in Delhi", focus: "50% 50%" },
+    { name: "Noida", href: "/construction-company-in-noida/", img: "/images/area-noida.jpg", alt: "Lit buildings in Noida at night", focus: "30% 50%" },
+    { name: "Gurgaon", href: "/construction-company-in-gurgaon/", img: "/images/area-gurgaon.jpg", alt: "Glass office towers in Gurgaon", focus: "50% 50%" },
   ],
 };
 

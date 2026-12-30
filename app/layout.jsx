@@ -20,7 +20,7 @@ export const viewport = { themeColor: "#f4f3f0" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${serif.variable} ${sans.variable}`}>
       <body>{children}</body>
     </html>
   );

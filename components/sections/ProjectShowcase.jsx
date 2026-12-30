@@ -6,7 +6,7 @@ import { TextLink } from "@/components/ui/Arrow";
 const pick = ["Apartment Living Room", "Kitchen Upgrade", "Modern Residence", "Office Fit-out"];
 
 /* Four equal projects in a row; a swipe rail on phones. */
-export default function ProjectShowcase({ id }) {
+export default function ProjectShowcase({ id, text = projectsCopy.text }) {
   const chosen = projects.filter((p) => pick.includes(p.title));
   const items = (chosen.length === 4 ? chosen : projects).slice(0, 4);
   return (
@@ -17,7 +17,7 @@ export default function ProjectShowcase({ id }) {
             <h2 className="h2">{projectsCopy.title[0]} <em>{projectsCopy.title[1]}</em></h2>
             <div className="mt-5 max-lg:hidden"><TextLink href="/projects/">View all projects</TextLink></div>
           </div>
-          <p className="max-w-[600px] text-[17px] text-muted lg:justify-self-end">{projectsCopy.text}</p>
+          <p className="max-w-[600px] text-[17px] text-muted lg:justify-self-end">{text}</p>
         </div>
         <div className="rail flex snap-x snap-mandatory gap-4 overflow-x-auto max-md:-mx-[clamp(18px,4vw,48px)] max-md:scroll-px-[clamp(18px,4vw,48px)] max-md:px-[clamp(18px,4vw,48px)] md:grid md:grid-cols-2 md:gap-y-8 md:overflow-visible lg:grid-cols-4">
           {items.map((p) => (

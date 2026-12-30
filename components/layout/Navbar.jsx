@@ -4,15 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
+import LocationMenu from "./LocationMenu";
 import { Arrow } from "@/components/ui/Arrow";
-import { PhoneIcon, PlusIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { ChevronIcon, PhoneIcon, PlusIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { company, nav, services, serviceHref, waLink } from "@/content/data";
-
-const Chevron = ({ open }) => (
-  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}>
-    <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
-  </svg>
-);
+import { cities } from "@/content/cities";
 
 // Collaboration is the main service: it leads the Services menu on desktop and mobile.
 const lead = services.find((s) => s.id === "collaboration");
@@ -98,7 +94,7 @@ export default function Navbar() {
                   onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget) && !hovering.current) setDrop(false); }}
                 >
                   <button ref={dropBtn} type="button" aria-expanded={drop} aria-controls="services-menu" onClick={() => setDrop(hovering.current || !drop)} className={`flex items-center gap-1.5 ${item(active(l))}`}>
-                    {l.label} <Chevron open={drop} />
+                    {l.label} <ChevronIcon open={drop} />
                   </button>
                   {/* Mega menu: spans the whole bar */}
                   <div id="services-menu" className={`absolute inset-x-0 top-full pt-3 ${drop ? "menu-in" : "hidden"}`}>
@@ -150,6 +146,7 @@ export default function Navbar() {
                 <Link key={l.href} href={l.href} aria-current={active(l) ? "page" : undefined} className={item(active(l))}>{l.label}</Link>
               )
             )}
+            <LocationMenu />
           </nav>
 
           <div className="hidden items-center gap-4 lg:flex">
@@ -204,6 +201,14 @@ export default function Navbar() {
               <Link key={l.href} href={l.href} onClick={close} className="block border-b border-white/15 py-3 font-serif text-[32px] leading-tight">{l.label}</Link>
             )
           )}
+          <div className="pt-5">
+            <p className="text-[15px] text-white/70">Locations</p>
+            <ul className="mt-1 flex flex-wrap gap-x-7">
+              {cities.map((c) => (
+                <li key={c.name}><Link href={c.href} onClick={close} aria-current={pathname === c.href ? "page" : undefined} className="block py-2.5 text-[17px] text-white/85 aria-[current=page]:text-accent-light">{c.name}</Link></li>
+              ))}
+            </ul>
+          </div>
         </nav>
         <div className="mt-auto grid grid-cols-2 gap-3 pt-10 text-sm font-medium">
           <a href={company.phoneHref} className="flex items-center justify-center gap-2 rounded-full bg-white py-3.5 text-ink"><PhoneIcon size={16} /> Call</a>

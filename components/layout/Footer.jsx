@@ -2,12 +2,14 @@ import Link from "next/link";
 import { LogoMark } from "./Logo";
 import { SmartLink } from "@/components/ui/Arrow";
 import { company, legalNav, nav, services, serviceHref, waLink } from "@/content/data";
+import { cities } from "@/content/cities";
 import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 export default function Footer() {
   const cols = [
     ["Services", services.map((s) => [s.title, serviceHref(s)])],
     ["Company", [["Home", "/"], ...nav.filter((l) => !l.services).map((l) => [l.label, l.href]), ["FAQ", "/faq/"]]],
+    ["Locations", cities.map((c) => [c.name, c.href])],
     ["Get in touch", [[company.phone, company.phoneHref], [company.email, `mailto:${company.email}`], [company.address, company.mapHref]]],
   ];
 
@@ -15,7 +17,7 @@ export default function Footer() {
     <>
       <footer className="overflow-hidden rounded-t-[40px] bg-ink pt-[90px] pb-28 text-white lg:pb-8">
         <div className="wrap">
-          <div className="grid gap-10 border-b border-white/12 pb-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+          <div className="grid gap-10 border-b border-white/12 pb-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_0.8fr_1.2fr]">
             <div>
               <Link href="/" aria-label="RDS Buildtech home" className="inline-block rounded-full"><LogoMark size={132} /></Link>
               <p className="mt-[18px] max-w-[300px] text-sm text-white/60">

@@ -24,7 +24,7 @@ One height: 44px on phones, 40px from `md` up. Buttons fit their label and are n
 ## Layout & spacing
 - Content width: `.wrap` = `max-w-8xl` (88rem / 1408px), side padding `clamp(18px, 4vw, 48px)`.
 - Section vertical padding: `py-[clamp(52px,6vw,88px)]`. Alternate `bg-bg`, `bg-sand`, `bg-white` for rhythm.
-- Anchor offset: `scroll-padding-top: 84px` (floating navbar).
+- Anchor offset: `scroll-margin-top: 84px` on link targets (floating navbar). Do not use `scroll-padding-top` on `html`; it breaks scroll-to-top on page changes.
 
 ## Navbar
 Floating white pill, 60px tall, max 1408px wide. Logo left (48px seal plus the name in the hero's serif), links centre, phone + "Get a free quote" right. **Collaboration is the main service**: it is first in every services list and leads the Services mega menu as the large black card; the other four sit beside it with a photo each. It has no separate link in the bar. Mobile: smaller pill with a round menu button.
@@ -44,6 +44,9 @@ One primary action everywhere: **Get a free quote** (on the home page, **Fill th
 
 ## Home hero
 White card with black text, the name in gold (deep on white, bright over the sky), and the house photo (blue sky up to the top edge, fading into the white on the left), and an oversized "RDS Buildtech" passing behind the roof (from 1280px up; flat above the text below that). The house is cut out with `.hero-roof`; changing the photo means redrawing that clip-path. The name is the one oversized piece of type on the page; the heading limits above still apply everywhere else.
+
+## City pages
+Noida (`/construction-company-in-noida/`) and Gurgaon (`/construction-company-in-gurgaon/`) use the home page layout through `CityPage.jsx`; Delhi is the home page. The list of cities and the page copy are in `content/cities.js`. That copy is a draft the client has not approved. Visitors change city with the switch in the hero (`CitySwitch`), "Locations" in the navbar and mobile menu, or the footer. These are plain links: no automatic redirect. Write each city's copy separately (do not swap the name in one text), and never claim a local office or project that does not exist. Say "Gurgaon", with "Gurugram" mentioned once.
 
 ## Admin (`/admin/`)
 Two pages: Dashboard (summary) and Leads (the full list). `AdminShell.jsx` holds the sidebar, top bar, profile menu and the leads both pages share. Both need a login (`/admin/login/`); the ID and password are `ADMIN_ID` and `ADMIN_PASSWORD` in the environment, never in the database. Public pages live in `app/(site)/` and use `SiteShell`; the admin has its own sidebar (`components/admin/Sidebar.jsx`). It lists features only (add a line to `sections` for a new one); lead statuses are a dropdown above the table, and `Stats.jsx` shows the same four totals on both pages. Do not add pages for other content unless asked. Never show made-up leads as real ones.

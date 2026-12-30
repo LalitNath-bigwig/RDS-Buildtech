@@ -23,7 +23,10 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  html { scroll-behavior: smooth; }
+  /* Room for the floating navbar. Not scroll-padding on html: Next.js then thinks the
+     top of a page is hidden and scrolls past the first section on every page change. */
+  [id], :focus-visible { scroll-margin-top: 84px; }
   body { @apply overflow-x-clip bg-bg font-sans leading-relaxed text-ink antialiased; }
   h1, h2 { @apply font-serif font-normal tracking-[-0.02em]; text-wrap: balance; }
   p { text-wrap: pretty; }
