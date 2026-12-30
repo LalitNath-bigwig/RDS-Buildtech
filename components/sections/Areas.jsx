@@ -2,12 +2,13 @@ import Link from "next/link";
 
 /* The cities we work in, one photo panel each, linked to `href`. With a mouse, the panel under the
    pointer opens wider (the first is open to begin with). On phones they stack.
-   Photo credits are on the Terms page. */
-export default function Areas({ title, items }) {
+   `text` goes above the photos and `note` below. Photo credits are on the Terms page. */
+export default function Areas({ title, text, note, items }) {
   return (
     <section className="bg-white py-[clamp(52px,6vw,88px)]">
       <div className="wrap" data-reveal>
         <h2 className="h2">{title}</h2>
+        {text && <p className="mt-5 text-[17px] text-muted">{text}</p>}
         <ul className="group mt-9 flex gap-4 max-md:flex-col md:h-[clamp(380px,36vw,500px)]">
           {items.map((c) => (
             <li
@@ -22,6 +23,7 @@ export default function Areas({ title, items }) {
             </li>
           ))}
         </ul>
+        {note && <p className="mt-7 text-[17px] text-muted">{note}</p>}
       </div>
     </section>
   );

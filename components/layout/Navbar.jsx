@@ -58,7 +58,7 @@ export default function Navbar() {
   useEffect(() => () => clearTimeout(leaveTimer.current), []);
 
   const close = () => { setOpen(false); setDrop(false); };
-  const active = (l) => pathname.startsWith(l.services ? "/service/" : l.href);
+  const active = (l) => l.services ? services.some((s) => pathname === serviceHref(s)) : pathname.startsWith(l.href);
   const item = (on) => `rounded-full px-4 py-2 transition-colors hover:bg-sand ${on ? "bg-sand" : ""}`;
 
   return (

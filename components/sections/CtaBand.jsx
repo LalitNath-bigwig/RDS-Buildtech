@@ -1,8 +1,8 @@
-import { waLink } from "@/content/data";
+import { company, waLink } from "@/content/data";
 import { PillLink } from "@/components/ui/Arrow";
-import { WhatsAppIcon } from "@/components/ui/Icons";
+import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
-/* Photo call to action: one quote button and WhatsApp. `as` sets the heading level. */
+/* Photo call to action: one quote button and WhatsApp. `call` adds Call Now and puts the quote button last. `as` sets the heading level. */
 export default function CtaBand({
   title = <>Ready to build? <em>Let’s plan it together.</em></>,
   text = "Share your requirement and we will plan a site visit and send a written estimate.",
@@ -11,6 +11,7 @@ export default function CtaBand({
   quoteLabel = "Get a free quote",
   waLabel = "WhatsApp us",
   waText,
+  call = false,
   as: Heading = "h2",
 }) {
   return (
@@ -23,10 +24,14 @@ export default function CtaBand({
             <Heading className="font-serif text-[clamp(30px,3.2vw,46px)] leading-[1.12] tracking-[-0.02em] text-balance">{title}</Heading>
             <p className="mt-5 max-w-[480px] text-[17px] text-white/85">{text}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <PillLink href={quote} variant="light">{quoteLabel}</PillLink>
+              {!call && <PillLink href={quote} variant="light">{quoteLabel}</PillLink>}
               <a href={waLink(waText)} target="_blank" rel="noopener" className="btn btn-wa">
                 <WhatsAppIcon size={16} /> {waLabel}
               </a>
+              {call && <>
+                <a href={company.phoneHref} className="btn btn-line"><PhoneIcon size={16} /> Call Now</a>
+                <PillLink href={quote} variant="light">{quoteLabel}</PillLink>
+              </>}
             </div>
           </div>
         </div>

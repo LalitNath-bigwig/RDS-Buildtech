@@ -7,7 +7,7 @@ import { PhoneIcon } from "@/components/ui/Icons";
   Top of every inner page: breadcrumb, big serif title, intro,
   the main actions, then an optional wide photo.
 */
-export default function PageHero({ crumbs = [], title, lede, img, alt = "", quote = "/contact/#quote", quoteLabel = "Get a free quote", phone = true, tag, actions = true, children }) {
+export default function PageHero({ crumbs = [], title, lede, img, alt = "", quote = "/contact/#quote", quoteLabel = "Get a free quote", phone = true, phoneLabel = "", tag, actions = true, children }) {
   return (
     <section className="pt-[clamp(120px,14vw,170px)]">
       <div className="wrap">
@@ -31,7 +31,7 @@ export default function PageHero({ crumbs = [], title, lede, img, alt = "", quot
             {actions && <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
               <PillLink href={quote}>{quoteLabel}</PillLink>
               {phone && <a href={company.phoneHref} className="flex items-center gap-2 border-b border-ink/25 pb-0.5 text-sm font-medium hover:border-ink">
-                <PhoneIcon size={15} /> {company.phone}
+                <PhoneIcon size={15} /> {phoneLabel} {company.phone}
               </a>}
             </div>}
           </div>

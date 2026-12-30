@@ -4,8 +4,9 @@ import { WhatsAppIcon } from "@/components/ui/Icons";
 
 /* Closing section beside the enquiry form: what happens next, or on the home
    and construction pages (which pass `text`) a paragraph, WhatsApp and a photo.
-   `formLabel` adds a button that opens the enquiry popup. */
-export default function EnquirySection({ id = "quote", service = "", title = <>Tell us what <em>you’re planning.</em></>, text, formLabel, waText }) {
+   `formLabel` adds a button that opens the enquiry popup. `buttons`
+   replaces both buttons with the page's own. */
+export default function EnquirySection({ id = "quote", service = "", title = <>Tell us what <em>you’re planning.</em></>, text, formLabel, waText, buttons }) {
   if (text) {
     return (
       <section id={id} className="bg-sand py-[clamp(52px,6vw,88px)]">
@@ -14,8 +15,10 @@ export default function EnquirySection({ id = "quote", service = "", title = <>T
             <h2 className="h2">{title}</h2>
             <p className="mt-5 max-w-[560px] text-[17px] text-muted">{text}</p>
             <div className="mt-7 flex flex-wrap gap-2.5">
-              <a href={waLink(waText)} target="_blank" rel="noopener" className="btn btn-wa"><WhatsAppIcon size={16} /> Chat on WhatsApp</a>
-              {formLabel && <a href={`#${id}`} className="btn btn-line">{formLabel}</a>}
+              {buttons || <>
+                <a href={waLink(waText)} target="_blank" rel="noopener" className="btn btn-wa"><WhatsAppIcon size={16} /> Chat on WhatsApp</a>
+                {formLabel && <a href={`#${id}`} className="btn btn-line">{formLabel}</a>}
+              </>}
             </div>
             <div className="media mt-8 min-h-[140px] flex-1 max-lg:hidden">
               <img src="/images/collab.jpg" alt="" loading="lazy" className="absolute inset-0" />

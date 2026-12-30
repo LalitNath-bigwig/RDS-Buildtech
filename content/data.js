@@ -31,7 +31,7 @@ export const legalNav = [
   { label: "Privacy Policy", href: "/privacy-policy/" },
 ];
 
-export const serviceHref = (s) => `/service/${s.id}/`;
+export const serviceHref = (s) => s.href || `/service/${s.id}/`;
 export const quoteHref = (s) => (s ? `/contact/?service=${encodeURIComponent(s.title)}#quote` : "/contact/#quote");
 
 /* ------------------------------------------------------------------ */
@@ -41,40 +41,14 @@ export const services = [
   // Order here is the order everywhere. Collaboration stays first: it is the main service.
   {
     id: "collaboration",
-    title: "Collaboration",
-    tag: "Specialist service",
+    href: "/service/builder-collaboration/",
+    title: "Collaboration", // its page copy is in the page file itself
     featured: true,
     short: "Builder–landowner collaboration and joint development in Delhi.",
     lede: "For landowners and developers in Delhi.",
-    text: "Own a plot or an old property in Delhi? We partner with landowners and developers to plan, build and deliver new floors, with clear terms agreed in writing before work begins.",
-    tags: ["Builder–landowner", "Joint development", "Redevelopment", "Partnerships"],
     img: "/images/collab.jpg",
     sideImg: "/images/house.jpg",
     alt: "Architect drawing building plans",
-    cta: "Discuss a collaboration",
-    intro: [
-      "Builder–landowner collaboration lets you develop your plot without taking on the construction yourself.",
-      "You contribute the land, we handle design and construction, and the finished floors are shared on terms agreed in writing before any work begins.",
-    ],
-    included: [
-      { t: "Builder–landowner collaboration", d: "Your land, our construction, with the new floors shared as agreed." },
-      { t: "Joint development", d: "Partnerships with landowners and developers on new projects." },
-      { t: "Old property redevelopment", d: "Replacing an old house with a new, modern building." },
-      { t: "Project partnerships", d: "Construction partnership for developers who need a build team." },
-      { t: "Clear written terms", d: "Shares, timelines and responsibilities agreed upfront, in writing." },
-      { t: "Construction & delivery", d: "Our team builds and delivers the project from start to finish." },
-    ],
-    forYou: [
-      "You own a plot or an old house in Delhi",
-      "You want new floors without managing the construction",
-      "You are a developer looking for a construction partner",
-      "You want the terms agreed clearly before work starts",
-    ],
-    faqs: [
-      { q: "How is the share decided?", a: "It depends on the plot, its location and the project. We discuss it openly and put the agreed terms in writing." },
-      { q: "What happens to the existing building?", a: "For redevelopment, the old structure is taken down and the new building is planned in its place, as agreed with you." },
-      { q: "How do we start?", a: "Share your plot details on a call or WhatsApp. We will visit, assess the site and discuss what is possible." },
-    ],
   },
   {
     id: "construction",
@@ -87,73 +61,22 @@ export const services = [
   },
   {
     id: "interior-design",
-    title: "Interior Design",
+    title: "Interior Design", // its page copy is in the page file itself
     short: "Space planning, design and execution for homes and offices.",
     lede: "Rooms planned around how you live and work.",
-    text: "Space planning, design and execution for homes and offices. You see the layout and materials before work starts, and our team carries it through to the last fitting.",
-    tags: ["Space planning", "Modular kitchens", "False ceilings", "Flooring & finishes"],
     img: "/images/living.jpg",
     sideImg: "/images/house2.jpg",
     alt: "Bright living room with a timber feature wall",
-    cta: "Plan my interiors",
-    intro: [
-      "We design and build interiors for homes and offices, starting from how you actually use each room.",
-      "You see the layouts and material choices before work begins, and the same team that plans it carries it out on site.",
-    ],
-    included: [
-      { t: "Space planning", d: "Layouts that make the most of every room and how you move through it." },
-      { t: "Modular kitchens", d: "Practical, easy-to-clean kitchens with storage where you need it." },
-      { t: "Wardrobes & storage", d: "Built-in wardrobes, cabinets and units made to fit your space." },
-      { t: "False ceilings & lighting", d: "Ceilings and lighting plans that set the mood of each room." },
-      { t: "Flooring & wall finishes", d: "Tiles, stone, wood and wall finishes chosen with you." },
-      { t: "Painting & finishing", d: "Clean, careful finishing so the space is ready to move into." },
-    ],
-    forYou: [
-      "Your construction is done and you need interiors",
-      "You are moving into a new flat or builder floor",
-      "Your office needs a better layout for your team",
-      "You want design and execution from one team",
-    ],
-    faqs: [
-      { q: "Do you handle both design and execution?", a: "Yes. We plan the layout and materials with you, then our own team carries out the work." },
-      { q: "Can you work within my budget?", a: "Yes. Tell us your budget at the start and we will plan the scope and materials around it." },
-      { q: "Do you take on single rooms?", a: "Yes, we take on single rooms such as a kitchen or bedroom as well as complete homes and offices." },
-    ],
   },
   {
     id: "renovation",
-    title: "Renovation",
+    href: "/service/renovation-services/",
+    title: "Renovation", // its page copy is in the page file itself
     short: "Remodelling, upgrades and repairs for existing homes and offices.",
     lede: "New life for an existing home or office.",
-    text: "From a single kitchen or bathroom to a full remodel. We assess the structure first, then upgrade what needs it, keeping the work tidy and on a clear schedule.",
-    tags: ["Home remodelling", "Kitchen & bath", "Waterproofing", "Structural repairs"],
     img: "/images/renovation.jpg",
     sideImg: "/images/apartment.jpg",
     alt: "Renovated modern kitchen with white cabinets",
-    cta: "Get a renovation estimate",
-    intro: [
-      "Renovation gives an existing home or office a new life without starting from scratch.",
-      "We check the condition of the structure first, then plan the work in stages so it stays tidy and on schedule.",
-    ],
-    included: [
-      { t: "Home remodelling", d: "New layouts, finishes and fittings for a home that fits your family today." },
-      { t: "Kitchen upgrades", d: "Modern, practical kitchens that replace old, worn-out ones." },
-      { t: "Bathroom upgrades", d: "New tiles, fittings and plumbing for clean, efficient bathrooms." },
-      { t: "Waterproofing & repairs", d: "Fixes for leakage, dampness and cracks before they get worse." },
-      { t: "Structural improvements", d: "Strengthening work where the existing structure needs it." },
-      { t: "Office renovation", d: "Refreshed workspaces planned around how your team works." },
-    ],
-    forYou: [
-      "Your home feels dated or no longer fits your family",
-      "You have leakage, dampness or cracks to fix",
-      "You want a new kitchen or bathroom",
-      "You are preparing a property to rent or sell",
-    ],
-    faqs: [
-      { q: "Can we stay in the house during the work?", a: "It depends on the scope. For smaller jobs it is often possible. We plan the work in stages and tell you upfront." },
-      { q: "Do you check the structure first?", a: "Yes. We assess the condition of the existing structure before planning any renovation work." },
-      { q: "How long does a renovation take?", a: "It depends on the scope. After the site visit we give you a timeline along with the written estimate." },
-    ],
   },
   {
     id: "grey-structure",
