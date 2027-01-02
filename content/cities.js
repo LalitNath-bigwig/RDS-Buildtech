@@ -1,6 +1,6 @@
-// The cities with a landing page, and the copy of the Noida and Gurgaon pages.
-// Delhi is the home page; its copy is in home.js.
-// DRAFT COPY: written to match the home page, not supplied by the client. Have it approved before launch.
+// The cities with a landing page, and the copy of the Gurgaon page.
+// Delhi is the home page; its copy is in home.js. Noida’s copy is in its page file.
+// DRAFT COPY (Gurgaon): written to match the home page, not supplied by the client. Have it approved before launch.
 // Do not add a local office, project or figure here unless it is real.
 
 export const cities = [
@@ -8,75 +8,6 @@ export const cities = [
   { name: "Noida", href: "/construction-company-in-noida/" },
   { name: "Gurgaon", href: "/construction-company-in-gurgaon/" },
 ];
-
-export const noida = {
-  city: "Noida",
-  meta: {
-    title: "Construction Company in Noida | RDS Buildtech",
-    description:
-      "House construction, grey structure, interiors, renovation and collaboration in Noida by RDS Buildtech, builders since 2005. Request a site visit.",
-  },
-  hero: {
-    eyebrow: "Construction Company in Noida",
-    title: ["RDS Buildtech: Homes and Workplaces in Noida,", "Built by One Team"],
-    text: "We build, renovate and fit out homes and commercial spaces in Noida. Whether you hold a plot in a sector or run a business from an older building, one team stays with you from the first site visit to handover.",
-  },
-  heroCta: ["Have a plot or property in Noida?", "Let’s plan the work together."],
-  expertise: {
-    title: ["What we do", "in Noida"],
-    text: "Hire us for one stage of work or hand us the whole project. Each service starts with a visit to your site in Noida.",
-    services: {
-      collaboration:
-        "You bring the land and we take on the construction. In Noida, what can be shared or transferred depends on your lease and the Authority’s rules, so we look at the papers with you first. Terms are then agreed in writing, for your legal advisor to review.",
-      construction:
-        "Independent houses and commercial buildings, from excavation to finishing. You get a defined scope and a stage-wise schedule before work begins.",
-      "interior-design":
-        "Layouts, kitchens, wardrobes, ceilings and lighting for flats, houses and offices. You approve the design and materials before we start.",
-      renovation:
-        "Kitchens, bathrooms, flooring, plumbing and wiring brought up to date. We look for seepage and structural problems first, then plan the finishes.",
-      "grey-structure":
-        "Foundation, columns, beams, slabs and brickwork built to your approved drawings, with reinforcement checked before every pour.",
-    },
-  },
-  local: {
-    title: ["Before you build", "in Noida"],
-    text: "Noida has its own authority and its own paperwork. These are the points we go through with you before work is planned.",
-    img: "/images/area-noida.jpg",
-    alt: "Lit buildings in Noida at night",
-    items: [
-      { title: "Lease and plot papers", text: "Many plots in Noida are leasehold. Keep your lease deed and any transfer papers ready, as they set out how the plot can be used." },
-      { title: "Building plan approval", text: "Plans in Noida go to the Noida Authority. Greater Noida has a separate authority, so tell us which one your plot falls under." },
-      { title: "Work inside a flat", text: "Housing societies often set working hours and rules for lifts and debris. Share them early so the schedule allows for them." },
-      { title: "Pollution restrictions", text: "Construction across Delhi NCR can be paused when air quality is poor. We discuss how this could affect your dates." },
-    ],
-  },
-  projectsCta: {
-    title: ["Planning something in Noida?", "Let us see the site"],
-    text: "Send us your sector, plot size and what you have in mind. We will help you understand the next steps.",
-  },
-  about: {
-    title: ["Why work with", "RDS Buildtech"],
-    text: [
-      "RDS Buildtech has been building since 2005. Our office is in Shastri Nagar, Delhi, and we take on projects in Noida.",
-      "Before we quote, we visit the site, ask how you plan to use the space and explain what your budget can achieve. The materials are written into the proposal, so you can compare it with others on equal terms.",
-    ],
-    whyTitle: "What you can expect on a Noida project",
-  },
-  faq: {
-    title: ["Building in Noida:", "your questions"],
-    items: [
-      { q: "Do you have an office in Noida?", a: "Our office is in Shastri Nagar, Delhi. For projects in Noida we meet you at your site." },
-      { q: "Do you work in Greater Noida too?", a: "Call us with your sector or location and we will confirm. Greater Noida has a separate authority, so the approvals are different." },
-      { q: "How much does it cost to build a house in Noida?", a: "It depends on the plot size, number of floors, structural design, materials and finish level. We visit the site first, then give you a written estimate." },
-      { q: "Can you renovate a flat in a housing society?", a: "Yes. Share the society’s rules on working hours, lifts and debris when you ask for a quote, so we can plan around them." },
-      { q: "Can I hire you only for the grey structure?", a: "Yes. We can build only the structure, or continue through finishing and interiors." },
-    ],
-  },
-  start: {
-    title: ["Start your project", "in Noida"],
-    text: "Tell us about your plot, house, flat or office in Noida and what you want to build or change. Our team will get in touch to discuss it and arrange a site visit.",
-  },
-};
 
 export const gurgaon = {
   city: "Gurgaon",

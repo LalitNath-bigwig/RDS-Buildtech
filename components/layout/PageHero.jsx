@@ -6,8 +6,9 @@ import { PhoneIcon } from "@/components/ui/Icons";
 /*
   Top of every inner page: breadcrumb, big serif title, intro,
   the main actions, then an optional wide photo.
+  `wide` (service pages) gives a long intro half the width, so less space is left above the title.
 */
-export default function PageHero({ crumbs = [], title, lede, img, alt = "", quote = "/contact/#quote", quoteLabel = "Get a free quote", phone = true, phoneLabel = "", tag, actions = true, children }) {
+export default function PageHero({ crumbs = [], title, lede, img, alt = "", quote = "/contact/#quote", quoteLabel = "Get a free quote", phone = true, phoneLabel = "", tag, actions = true, wide = false, children }) {
   return (
     <section className="pt-[clamp(120px,14vw,170px)]">
       <div className="wrap">
@@ -21,13 +22,13 @@ export default function PageHero({ crumbs = [], title, lede, img, alt = "", quot
           ))}
         </nav>
 
-        <div className="rise grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <div className={`rise grid gap-8 lg:items-end ${wide ? "xl:grid-cols-2 xl:gap-16" : "lg:grid-cols-[1.4fr_1fr]"}`}>
           <div>
             {tag && <p className="mb-4"> <span className="rounded-full bg-accent-dark px-3 py-1 text-xs font-medium text-white">{tag}</span></p>}
             <h1 className="mt-3 text-[clamp(34px,4vw,60px)] leading-[1.08]">{title}</h1>
           </div>
           <div className="lg:pb-3">
-            {lede && [].concat(lede).map((p) => <p key={p} className="max-w-[440px] text-[17px] text-muted not-first:mt-4">{p}</p>)}
+            {lede && [].concat(lede).map((p) => <p key={p} className={`text-[17px] text-muted not-first:mt-4 ${wide ? "max-w-[720px]" : "max-w-[440px]"}`}>{p}</p>)}
             {actions && <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
               <PillLink href={quote}>{quoteLabel}</PillLink>
               {phone && <a href={company.phoneHref} className="flex items-center gap-2 border-b border-ink/25 pb-0.5 text-sm font-medium hover:border-ink">

@@ -17,6 +17,7 @@ export default function BuilderCollaborationPage() {
   return (
     <>
       <PageHero
+        wide
         crumbs={[{ label: "Services", href: "/#services" }, { label: "Builder Collaboration" }]}
         title={<>Builder Collaboration That Turns Your Old Property <em>Into a New Asset</em></>}
         lede="You own the land. We bring the funds, the team, and the construction experience. RDS Buildtech offers Builder Collaboration for owners who want to redevelop a plot or an ageing house without managing or financing the project alone. You receive newly built space, and in many agreements a payment as well, based on terms agreed in writing before work begins."

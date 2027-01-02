@@ -19,6 +19,7 @@ export default function ConstructionPage() {
   return (
     <>
       <PageHero
+        wide
         crumbs={[{ label: "Services", href: "/#services" }, { label: "Construction" }]}
         title={heading(hero.title)}
         lede={hero.text}

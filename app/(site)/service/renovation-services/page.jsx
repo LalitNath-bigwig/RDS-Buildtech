@@ -21,6 +21,7 @@ export default function RenovationPage() {
   return (
     <>
       <PageHero
+        wide
         crumbs={[{ label: "Services", href: "/#services" }, { label: "Renovation" }]}
         title={<>Renovation Services That Give Your Space <em>a Fresh Start</em></>}
         lede="A tired kitchen, a leaking bathroom, or an office that no longer fits your team can make every day harder. RDS Buildtech provides renovation services for homeowners and businesses who want spaces that look better, work better, and feel right. From the first site visit to the final finish, we plan the work around your needs, budget and schedule."

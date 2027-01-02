@@ -21,6 +21,7 @@ export default function InteriorDesignPage() {
   return (
     <>
       <PageHero
+        wide
         crumbs={[{ label: "Services", href: "/#services" }, { label: "Interior Design" }]}
         title={<>Interior Design Services That Turn Your Space into <em>a Place You Love</em></>}
         lede={[

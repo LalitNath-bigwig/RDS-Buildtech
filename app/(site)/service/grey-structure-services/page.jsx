@@ -20,6 +20,7 @@ export default function GreyStructurePage() {
   return (
     <>
       <PageHero
+        wide
         crumbs={[{ label: "Services", href: "/#services" }, { label: "Grey Structure" }]}
         title={<>Grey Structure Services Planned With <em>Interior Design Services in Mind</em></>}
         lede={[
