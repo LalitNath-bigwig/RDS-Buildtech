@@ -6,11 +6,11 @@ import { Arrow } from "@/components/ui/Arrow";
   Compact guide card: photo on top, or beside the title below lg.
   Keep it short so a row of cards and its heading fit on one screen.
   Shows the three-line `short` text; `intro` swaps in the longer summary from sm up
-  (blog page only).
+  (blog page only). `href` is for a card that links somewhere other than a post.
 */
-export default function PostCard({ post, as: Title = "h3", intro = false }) {
+export default function PostCard({ post, as: Title = "h3", intro = false, href = postHref(post) }) {
   return (
-    <Link href={postHref(post)} className="group flex h-full rounded-[24px] bg-white p-2.5 lg:flex-col">
+    <Link href={href} className="group flex h-full rounded-[24px] bg-white p-2.5 lg:flex-col">
       <div className="media w-[36%] shrink-0 rounded-[16px] max-lg:min-h-[116px] sm:max-lg:w-[30%] lg:aspect-[16/9] lg:w-full">
         <img src={post.img} alt={post.alt} loading="lazy" className="absolute inset-0 transition-transform duration-1000 group-hover:scale-105" />
         <span className="absolute right-2.5 bottom-2.5 grid size-10 place-items-center rounded-full bg-white text-ink transition-transform duration-500 group-hover:-rotate-45 max-sm:hidden"><Arrow size={14} /></span>

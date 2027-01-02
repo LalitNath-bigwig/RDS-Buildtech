@@ -1,4 +1,5 @@
 // Guides shown on the home page and at /blog/. Add a new object to publish another.
+// `faqs` (optional) shows as an FAQ right after the post's text.
 export const posts = [
   {
     slug: "compare-construction-quotes",
@@ -20,6 +21,12 @@ export const posts = [
       { h: "Link payments to finished work", p: ["A clear plan ties each payment to a stage you can see, such as the foundation or a completed slab. Be careful with a plan that asks for most of the money early."] },
       { h: "Agree how changes are priced", p: ["Most projects change along the way. Agree that any extra work is priced and approved in writing before it is done."] },
     ],
+    faqs: [
+      { q: "How many quotes should I get?", a: "Two or three detailed quotes are usually enough. More than that is hard to compare properly, especially if each builder has priced a different scope." },
+      { q: "Why is one quote much lower than the others?", a: "It may leave out work, use a smaller area or assume cheaper materials. Ask the builder to explain the difference in writing before you treat it as a saving." },
+      { q: "Can I get a fixed price before the drawings are ready?", a: "You can get a rough estimate, but not a dependable price. The structure, floor heights and finishes all affect the cost, so ask for a fresh quote once the design is settled." },
+      { q: "What should be in writing before work starts?", a: "The scope, the materials by name, the payment stages, the schedule and how changes are priced. Keep a signed copy with the drawings." },
+    ],
   },
   {
     slug: "what-grey-structure-includes",
@@ -39,6 +46,12 @@ export const posts = [
       { h: "What to check before concrete is poured", p: ["Mistakes in the frame are hard to fix once the concrete sets. Before each pour, the engineer or supervisor should check:"], list: ["Steel size, spacing and position against the drawings", "The gap between the steel and the outer face", "That the shuttering is level, tight and well supported", "That pipes and openings are in the right place"] },
       { h: "Give the concrete time to cure", p: ["Fresh concrete has to be kept damp to gain strength. Your engineer should set how long to cure it and when the supports can come out. Neither step should be rushed to save time."] },
       { h: "If you plan to finish later", p: ["A pause is common, but the structure needs protection. Cover exposed steel, keep water from collecting on the slabs and close off the openings. Have the structure checked before work restarts."] },
+    ],
+    faqs: [
+      { q: "Can I live in a grey structure?", a: "No. It has no finished flooring, doors, bathrooms or working lights. It becomes a home only after the finishing work is done." },
+      { q: "Can one contractor build the structure and another do the finishing?", a: "Yes. Write down where the first job ends, especially for plaster, wiring pipes, plumbing lines and waterproofing, so nothing is missed between the two." },
+      { q: "Is plaster part of grey structure?", a: "It depends on the contractor. Some include it and others count it as finishing, so check that the written scope mentions both inside and outside plaster." },
+      { q: "Who should check the work before each pour?", a: "The structural engineer or a qualified site supervisor should check the steel and shuttering against the drawings. Ask for photos of each stage, because the steel cannot be seen afterwards." },
     ],
   },
   {
@@ -60,6 +73,12 @@ export const posts = [
       { h: "Plan for approvals and delays", p: ["Agree who applies for approvals, who pays and when the construction period starts. Set a handover date and say what happens if it is missed."] },
       { h: "List the materials for your floors", p: ["Attach a list covering flooring, kitchen, bathrooms, doors, windows, lift and electrical fittings. Ask for the same standard on your floors as on the ones being sold."] },
       { h: "Take these to your lawyer", p: ["Have a property lawyer of your own review everything before you sign. Useful papers to bring:"], list: ["Ownership documents for the property", "Details of all co-owners", "Any loan or dispute on the property", "The proposed plan and floor share", "The draft agreement and any power of attorney"] },
+    ],
+    faqs: [
+      { q: "Does the landowner have to pay anything?", a: "That depends on the deal. In some the builder funds all the construction, and in others money passes between the two sides to balance the floor shares. Have every payment written into the agreement." },
+      { q: "What if the property has more than one owner?", a: "Every co-owner’s consent should be settled before you sign. Ask your lawyer to check the ownership papers and who needs to sign the agreement." },
+      { q: "How is the floor share decided?", a: "It is negotiated. The plot’s location and size, the number of floors allowed, the construction cost and the finishing standard all affect what is fair." },
+      { q: "What happens if the builder finishes late?", a: "That depends on what you signed. The agreement should give a handover date, list the delays that are allowed and say what the builder owes you after that date." },
     ],
   },
 ];

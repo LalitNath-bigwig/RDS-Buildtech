@@ -37,6 +37,25 @@ export default function Home() {
         </div>
       </section>
 
+      {/* One stripe of figures (2 x 2 on phones and tablets). All four are facts stated
+          elsewhere on the site; update the years each year. */}
+      <section id="numbers" className="bg-white py-[clamp(40px,4vw,60px)]">
+        <h2 className="h2 wrap mb-8" data-reveal>RDS Buildtech <em>in Numbers</em></h2>
+        <ul className="wrap grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4 lg:gap-x-0" data-reveal>
+          {[
+            { value: "20+", label: "years of building, since 2005" },
+            { value: "5", label: "services under one roof" },
+            { value: "3", label: "cities: Delhi, Noida and Gurgaon" },
+            { value: "1", label: "team, from first drawing to handover" },
+          ].map((s) => (
+            <li key={s.label} className="border-line lg:border-l lg:px-8 lg:first:border-l-0 lg:first:pl-0">
+              <span className="block font-serif text-[clamp(44px,4.6vw,68px)] leading-none text-accent-dark">{s.value}</span>{" "}
+              <span className="mt-2 block max-w-[220px] text-[15px] leading-snug text-balance text-muted sm:text-[17px]">{s.label}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <ProjectShowcase id="projects" />
       <CtaBand
         as="h3"

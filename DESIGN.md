@@ -46,6 +46,9 @@ One primary action everywhere: **Get a free quote** (on the home page, **Fill th
 ## Home hero
 White card with black text, the name in gold (deep on white, bright over the sky), and the house photo (blue sky up to the top edge, fading into the white on the left), and an oversized "RDS Buildtech" passing behind the roof (from 1280px up; flat above the text below that). The house is cut out with `.hero-roof`; changing the photo means redrawing that clip-path. The name is the one oversized piece of type on the page; the heading limits above still apply everywhere else.
 
+## Home numbers
+Slim white stripe between Services and Projects, written in `app/(site)/page.jsx`: a heading, then four figures in a row with thin dividers, 2 x 2 on phones and tablets. Keep it plain: no photos, no cards (owner’s choice). Only figures the site can back up go here, no sample numbers.
+
 ## City pages
 Noida (`/construction-company-in-noida/`) and Gurgaon (`/construction-company-in-gurgaon/`) use the home page layout through `CityPage.jsx`; Delhi is the home page. The list of cities and the page copy are in `content/cities.js`. That copy is a draft the client has not approved. Visitors change city with the switch in the hero (`CitySwitch`), "Locations" in the navbar and mobile menu, or the footer. These are plain links: no automatic redirect. Write each city's copy separately (do not swap the name in one text), and never claim a local office or project that does not exist. Say "Gurgaon", with "Gurugram" mentioned once.
 
