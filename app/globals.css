@@ -64,12 +64,6 @@
   .btn-line { @apply border border-line bg-white text-ink hover:border-ink; }
   .btn-wa { @apply bg-wa text-white hover:brightness-95; }
 
-  /* Comparison table: a normal table on wide screens, stacked rows on phones */
-  .cmp { @apply w-full border-collapse text-left text-[15px]; }
-  .cmp th, .cmp td { @apply border-b border-line py-5 pr-6 align-top; }
-  .cmp thead th { @apply text-[13px] font-medium text-muted; }
-  .cmp tbody th { @apply font-serif text-[22px] leading-tight font-normal; }
-
   /* Horizontal swipe rail on phones */
   .rail { overflow-y: hidden; scrollbar-width: none; }
   .rail::-webkit-scrollbar { display: none; }
@@ -151,14 +145,4 @@ summary::-webkit-details-marker { display: none; }
   html { scroll-behavior: auto; }
   .rise, .menu-in, .lead-popup[open], .marquee-track { animation: none; }
   .marquee { overflow-x: auto; }
-}
-
-@media (max-width: 767px) {
-  .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .cmp, .cmp tbody, .cmp tr, .cmp tbody th, .cmp td { display: block; }
-  .cmp tr { border-bottom: 1px solid var(--color-line); padding: 20px 0; }
-  .cmp tbody th, .cmp td { border: 0; padding: 0; }
-  .cmp td { margin-top: 12px; }
-  .cmp td:not([data-label]) { margin-top: 6px; }
-  .cmp td[data-label]::before { content: attr(data-label); display: block; font-size: 13px; color: var(--color-muted); }
 }

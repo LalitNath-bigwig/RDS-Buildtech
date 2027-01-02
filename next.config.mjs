@@ -7,6 +7,8 @@ const nextConfig = {
     { source: "/service/collaboration/", destination: "/service/builder-collaboration/", permanent: true },
     { source: "/service/renovation/", destination: "/service/renovation-services/", permanent: true },
     { source: "/renovation-services/", destination: "/service/renovation-services/", permanent: true },
+    { source: "/service/grey-structure/", destination: "/service/grey-structure-services/", permanent: true },
+    { source: "/grey-structure-services/", destination: "/service/grey-structure-services/", permanent: true },
   ],
   images: { unoptimized: true },
   turbopack: {

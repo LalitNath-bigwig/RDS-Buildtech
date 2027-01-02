@@ -35,7 +35,7 @@ export const serviceHref = (s) => s.href || `/service/${s.id}/`;
 export const quoteHref = (s) => (s ? `/contact/?service=${encodeURIComponent(s.title)}#quote` : "/contact/#quote");
 
 /* ------------------------------------------------------------------ */
-/* Services: the five services, with everything their pages need.     */
+/* Services: the five services, for menus, cards and links.           */
 /* ------------------------------------------------------------------ */
 export const services = [
   // Order here is the order everywhere. Collaboration stays first: it is the main service.
@@ -80,38 +80,13 @@ export const services = [
   },
   {
     id: "grey-structure",
-    title: "Grey Structure",
+    href: "/service/grey-structure-services/",
+    title: "Grey Structure", // its page copy is in the page file itself
     short: "Foundation, RCC frame, slabs and brickwork, the core shell of your building.",
     lede: "A strong frame, built right the first time.",
-    text: "The foundation, columns, beams, slabs and brickwork that everything else depends on. Have us build only the grey structure, or continue with us through finishing.",
-    tags: ["Foundations", "RCC frame & slabs", "Brickwork", "Staircases"],
     img: "/images/grey.jpg",
     sideImg: "/images/bldg.jpg",
     alt: "Concrete building frame under construction with cranes",
-    cta: "Quote for grey structure",
-    intro: [
-      "Grey structure is the core shell of a building: the foundation, columns, beams, slabs and walls, before any finishing work.",
-      "It decides how strong your building is, so we build it carefully to the structural drawings, with supervision at every stage.",
-    ],
-    included: [
-      { t: "Excavation & foundation", d: "Site excavation and foundations built for your soil and load." },
-      { t: "RCC columns & beams", d: "The reinforced concrete frame that carries the building." },
-      { t: "Roof slabs", d: "Floor and roof slabs cast to the structural design." },
-      { t: "Brickwork & masonry", d: "External and internal walls built true and level." },
-      { t: "Staircases", d: "Strong, well-proportioned staircases cast with the frame." },
-      { t: "Stage-wise supervision", d: "Checks at each stage, before the next one begins." },
-    ],
-    forYou: [
-      "You want to build the structure now and finish later",
-      "You plan to handle the finishing with your own team",
-      "You are a builder who needs a reliable structure contractor",
-      "You want a strong, well-supervised frame",
-    ],
-    faqs: [
-      { q: "What does grey structure include?", a: "Typically the foundation, RCC frame, slabs, brickwork and staircases. The exact scope is written into your estimate." },
-      { q: "Can you do the finishing later?", a: "Yes. You can continue with us for finishing and interiors whenever you are ready." },
-      { q: "Do you follow structural drawings?", a: "Yes. We build to the structural engineer’s drawings for your project." },
-    ],
   },
 ];
 
